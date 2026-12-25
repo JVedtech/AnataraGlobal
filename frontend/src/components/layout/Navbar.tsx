@@ -10,6 +10,7 @@ import {
   Monitor,
   Globe,
   LayoutDashboard,
+  ArrowUpRight,
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { navConfig, authLinks, userMenuLinks } from './navConfig'
@@ -34,6 +35,14 @@ const userMenuIcons: Record<string, typeof User> = {
   'MFA Settings': Shield,
   Devices: Monitor,
   Sessions: Globe,
+}
+
+function LinkedInIcon({ className = 'h-3.5 w-3.5' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+      <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+    </svg>
+  )
 }
 
 export default function Navbar({ isAuthenticated: _isAuthenticated }: { isAuthenticated?: boolean }) {
@@ -97,14 +106,14 @@ export default function Navbar({ isAuthenticated: _isAuthenticated }: { isAuthen
             </div>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-0.5 xl:gap-1">
             {navConfig.map((link) => {
               const isCurrent = link.href === '/' ? location === '/' : location.startsWith(link.href ?? '')
               return (
                 <Link
                   key={link.label}
                   href={link.href ?? '/'}
-                  className="nav-trigger relative px-3 py-1 text-xs font-bold uppercase tracking-wider transition-all duration-200"
+                  className="nav-trigger relative whitespace-nowrap px-1.5 xl:px-3 py-1 text-[11px] xl:text-xs font-bold uppercase tracking-wider transition-all duration-200"
                   style={{ color: isCurrent ? '#FD7C06' : '#CEA041' }}
                   onMouseEnter={(e) => e.currentTarget.style.color = '#FD7C06'}
                   onMouseLeave={(e) => e.currentTarget.style.color = isCurrent ? '#FD7C06' : '#CEA041'}
@@ -118,7 +127,44 @@ export default function Navbar({ isAuthenticated: _isAuthenticated }: { isAuthen
             })}
           </div>
 
-          <div className="hidden lg:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
+            <div
+              className="flex items-center gap-1 rounded-xl border bg-white/90 p-1 shadow-sm backdrop-blur-sm"
+              style={{ borderColor: 'rgba(49,39,79,0.12)' }}
+              aria-label="Belvo Ventures Group links"
+            >
+              <a
+                href="https://belvo.buzz"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Visit Belvo Ventures Group (belvo.buzz)"
+                aria-label="Belvo Ventures Group Website (belvo.buzz)"
+                className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1 text-[11px] xl:text-xs font-bold transition-all duration-200 hover:bg-[#FFF3E6]"
+                style={{ color: '#31274F' }}
+              >
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#FD7C06]/12 text-[#FD7C06] transition-all duration-200 group-hover:bg-[#FD7C06] group-hover:text-white group-hover:scale-105">
+                  <Globe className="h-3 w-3 shrink-0" />
+                </span>
+                <span className="transition-colors duration-200 group-hover:text-[#FD7C06]">BVG</span>
+                <ArrowUpRight className="h-3 w-3 opacity-35 transition-all duration-200 group-hover:opacity-100 group-hover:text-[#FD7C06] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+              <span className="h-4 w-px bg-[#31274F]/12" aria-hidden="true" />
+              <a
+                href="https://www.linkedin.com/company/belvo.buzz/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="Belvo Ventures Group on LinkedIn"
+                aria-label="Belvo Ventures Group on LinkedIn"
+                className="group inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1 text-[11px] xl:text-xs font-bold transition-all duration-200 hover:bg-[#0A66C2]/[0.08]"
+                style={{ color: '#31274F' }}
+              >
+                <span className="flex h-5 w-5 items-center justify-center rounded-md bg-[#0A66C2] text-white shadow-xs transition-all duration-200 group-hover:scale-105 group-hover:shadow-sm">
+                  <LinkedInIcon className="h-2.5 w-2.5 shrink-0" />
+                </span>
+                <span className="transition-colors duration-200 group-hover:text-[#0A66C2]">LinkedIn</span>
+                <ArrowUpRight className="h-3 w-3 opacity-35 transition-all duration-200 group-hover:opacity-100 group-hover:text-[#0A66C2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            </div>
             {isAuthenticated && user ? (
               <div className="relative">
                 <button
@@ -346,6 +392,43 @@ export default function Navbar({ isAuthenticated: _isAuthenticated }: { isAuthen
                 </Link>
               )
             })}
+            </div>
+
+            <div className="border-t p-4" style={{ borderColor: 'rgba(0,0,0,0.08)', backgroundColor: '#FFF8F2' }}>
+              <div
+                className="grid grid-cols-2 gap-2 rounded-xl border bg-white/90 p-1.5 shadow-sm"
+                style={{ borderColor: 'rgba(49,39,79,0.12)' }}
+              >
+                <a
+                  href="https://belvo.buzz"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={closeMobile}
+                  className="group inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-all duration-200 hover:bg-[#FFF3E6]"
+                  style={{ color: '#31274F' }}
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#FD7C06]/12 text-[#FD7C06] transition-all duration-200 group-hover:bg-[#FD7C06] group-hover:text-white">
+                    <Globe className="h-3.5 w-3.5" />
+                  </span>
+                  <span>BVG</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-40 transition-all duration-200 group-hover:opacity-100 group-hover:text-[#FD7C06]" />
+                </a>
+                <a
+                  href="https://www.linkedin.com/company/belvo.buzz/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Belvo Ventures Group on LinkedIn"
+                  aria-label="Belvo Ventures Group on LinkedIn"
+                  className="group inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-bold transition-all duration-200 hover:bg-[#0A66C2]/[0.08]"
+                  style={{ color: '#31274F' }}
+                >
+                  <span className="flex h-6 w-6 items-center justify-center rounded-md bg-[#0A66C2] text-white shadow-xs">
+                    <LinkedInIcon className="h-3 w-3" />
+                  </span>
+                  <span>LinkedIn</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-40 transition-all duration-200 group-hover:opacity-100 group-hover:text-[#0A66C2]" />
+                </a>
+              </div>
             </div>
           </motion.aside>
         )}

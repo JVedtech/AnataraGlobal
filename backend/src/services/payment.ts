@@ -10,9 +10,7 @@ function getStripeClient(): Stripe {
     throw new Error('STRIPE_SECRET_KEY is not defined in the environment. Please configure it in your .env file to enable Stripe payments.');
   }
     if (!stripeClient) {
-      stripeClient = new Stripe(secretKey, {
-        apiVersion: '2026-06-24.dahlia',
-      });
+      stripeClient = new Stripe(secretKey);
     }
   return stripeClient;
 }

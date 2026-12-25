@@ -22,7 +22,7 @@ export default function VisionMission() {
             <span className="h-px w-8" style={{ backgroundColor: 'var(--color-accent)' }} />
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight" style={{ color: '#FFFFFF' }}>
-            Our Purpose & Compass
+            Clarity Before Capital
           </h2>
         </motion.div>
 
@@ -47,8 +47,8 @@ export default function VisionMission() {
             </div>
 
             <h3 className="text-2xl font-extrabold transition-colors duration-300" style={{ color: 'var(--color-accent)' }}>Our Vision</h3>
-            <p className="mt-4 text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              To build a globally trusted business ecosystem that empowers entrepreneurs, startups, and MSMEs through strategic guidance, financial knowledge, innovation, partnerships, and seamless capital connectivity.
+            <p className="mt-4 text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
+              To eliminate advisor fragmentation for Indian founders and MSMEs—so every credible business prepares for capital inside one unified, transparent, readiness-first operating system powered by Belvo Ventures Group.
             </p>
           </motion.div>
 
@@ -72,8 +72,8 @@ export default function VisionMission() {
             </div>
 
             <h3 className="text-2xl font-extrabold transition-colors duration-300" style={{ color: 'var(--color-accent)' }}>Our Mission</h3>
-            <p className="mt-4 text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>
-              To help businesses strengthen their corporate foundations, improve funding readiness, access strategic partner opportunities, and achieve sustainable scale through advisor support, ecosystem collaboration, and secure investor networks.
+            <p className="mt-4 text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.65)' }}>
+              To help founders prove milestones before raising, choose the right mix of equity and non-dilutive capital, keep cap tables and ROC/FEMA records diligence-ready, and coordinate finance, legal, growth, and software under one roof.
             </p>
           </motion.div>
         </div>

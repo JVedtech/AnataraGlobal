@@ -1,60 +1,60 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
-  Users, Handshake, LineChart, ShieldCheck, Globe, ArrowRight, Quote, Rocket, BarChart3, Building2
+  Handshake, LineChart, ShieldCheck, Globe, ArrowRight, Quote, Rocket, BarChart3, Building2, ExternalLink
 } from 'lucide-react'
 
 const connections = [
   {
-    id: 'advisors',
-    icon: Users,
-    label: 'Advisors',
-    desc: 'Top-tier corporate strategy advisors, ex-founders, and functional leaders guiding business validation.',
-    stat: '40+',
-    statLabel: 'Active Consultants'
-  },
-  {
-    id: 'vcs',
+    id: 'capvanta',
     icon: LineChart,
-    label: 'Venture Capitals',
-    desc: 'Direct deal-flow pipeline sharing with 45+ seed, early-stage, and growth-stage institutional funds.',
-    stat: '45+',
-    statLabel: 'Partner Funds'
+    label: 'Capvanta',
+    desc: 'Division 02 of Belvo Ventures Group dedicated to funding support, investor readiness, fundraising strategy, and capital connectivity for startups and MSMEs.',
+    stat: 'Div 02',
+    statLabel: 'Funding Support'
   },
   {
-    id: 'angels',
-    icon: Globe,
-    label: 'Angel Syndicates',
-    desc: 'Global networks of high-net-worth angel investors and corporate executives backing early ventures.',
-    stat: '150+',
-    statLabel: 'Individual Angels'
+    id: 'fyndra',
+    icon: BarChart3,
+    label: 'Fyndra',
+    desc: 'Chartered accountancy, financial modeling, monthly MIS, unit economics hygiene, and statutory compliance support before investor diligence.',
+    stat: 'CA & Fin',
+    statLabel: 'Financial Division'
   },
   {
-    id: 'partners',
-    icon: Handshake,
-    label: 'Strategic Partners',
-    desc: 'Incubators, tech enablers, and corporate service providers offering discounted ecosystems perks.',
-    stat: '15+',
-    statLabel: 'Ecosystem Alliances'
-  },
-  {
-    id: 'compliance',
+    id: 'verdict',
     icon: ShieldCheck,
-    label: 'Compliance Experts',
-    desc: 'Experienced legal, corporate secretary, and tax partners preparing businesses for due diligence.',
-    stat: '100%',
-    statLabel: 'Audit Readiness'
+    label: 'Verdict',
+    desc: 'Legal support, co-founder agreements, ESOP documentation, SHA/SSA review, PAS-3/MGT-7/MGT-14 reconciliation, and FEMA/ROC due diligence.',
+    stat: 'Legal',
+    statLabel: 'Compliance Division'
+  },
+  {
+    id: 'belvo-digital',
+    icon: Globe,
+    label: 'Belvo Digital',
+    desc: 'Digital marketing, performance acquisition, positioning, and repeatable growth systems built to strengthen revenue traction before a raise.',
+    stat: 'Growth',
+    statLabel: 'Marketing Division'
+  },
+  {
+    id: 'belqora',
+    icon: Handshake,
+    label: 'Belqora',
+    desc: 'Software engineering and product solutions helping founders ship reliable platforms, MVPs, and scalable technical infrastructure.',
+    stat: 'Tech',
+    statLabel: 'Software Division'
   },
 ]
 
 const stats = [
-  { value: '200+', label: 'Ecosystem Partners' },
-  { value: '50+', label: 'Industries Served' },
-  { value: '98%', label: 'Client Satisfaction' },
+  { value: '10', label: 'Dedicated Divisions' },
+  { value: '50', label: 'Team Members' },
+  { value: '1,000+', label: 'Learners Trained' },
 ]
 
 export default function WhoWeAre() {
-  const [activeConnection, setActiveConnection] = useState('advisors')
+  const [activeConnection, setActiveConnection] = useState('capvanta')
 
   const currentConnection = connections.find(c => c.id === activeConnection) || connections[0]
   const ConnectionIcon = currentConnection.icon
@@ -77,20 +77,20 @@ export default function WhoWeAre() {
             >
               <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border mb-5" style={{ color: 'var(--color-accent)', borderColor: 'rgba(0,128,129,0.3)', backgroundColor: 'rgba(0,128,129,0.06)' }}>
                 <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: 'var(--color-accent)' }} />
-                Our Identity
+                By a Founder, For Founders
               </span>
 
               <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-black leading-tight">
-                An Integrated <br />
-                <span style={{ color: 'var(--color-accent)' }}>Venture Ecosystem</span>
+                Division 02 of <br />
+                <span style={{ color: 'var(--color-accent)' }}>Belvo Ventures Group</span>
               </h2>
 
               <div className="mt-6 space-y-5 text-sm text-black/60 leading-relaxed">
                 <p>
-                  Antara Global is not just an advisory agency; we are a structured, strategic business framework and capital connectivity gateway built to accelerate growth-stage businesses.
+                  Capvanta is a confidential, structured gateway for Indian startups and MSMEs seeking strategic business advisory and venture funding support. It exists to replace fragmented freelancers and cold-email guesswork with one disciplined, readiness-first operating system.
                 </p>
                 <p>
-                  We operate at the nexus of business design, operational excellence, compliance governance, and investment relationships. Our focus is to take startups and MSMEs out of isolation and integrate them into a supportive infrastructure.
+                  Beginning with freelance advisory in February 2022 in Mumbai, Founder &amp; CEO Hrishikesh Mishra recognized how hard it is for early-stage founders to coordinate marketing, funding, software, CA, and legal support separately. Today, Belvo Ventures Group unites 10 dedicated divisions, a 50-person team, and a nationwide internship initiative with 1,000+ learners trained and 500+ active interns.
                 </p>
               </div>
 
@@ -98,7 +98,7 @@ export default function WhoWeAre() {
               <div className="relative mt-8 rounded-2xl p-5 border" style={{ backgroundColor: '#FFFFFF', borderColor: 'rgba(0,0,0,0.08)' }}>
                 <Quote className="absolute -top-2 -left-2 h-6 w-6" style={{ color: 'var(--color-accent)', opacity: 0.2 }} />
                 <p className="text-xs italic text-black/60 leading-relaxed pl-3 border-l-2" style={{ borderColor: 'var(--color-accent)' }}>
-                  &ldquo;By aligning standard business governance with VC expectations, we help founders reduce funding cycles from months to weeks.&rdquo;
+                  &ldquo;Stage labels do not raise money—milestone proof does. Every Strategy Assessment starts with 256-bit encrypted intake and honest readiness scoring before investor outreach.&rdquo;
                 </p>
               </div>
 
@@ -111,6 +111,33 @@ export default function WhoWeAre() {
                   </div>
                 ))}
               </div>
+
+              {/* Organisational Association — BVG */}
+              <a
+                href="https://belvo.buzz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mt-8 flex items-center gap-4 rounded-2xl border bg-white p-4 shadow-sm transition-all duration-200 hover:shadow-md"
+                style={{ borderColor: 'rgba(49,39,79,0.12)' }}
+              >
+                <img
+                  src="/belvo-logo.png"
+                  alt="Belvo Ventures Group (BVG)"
+                  className="h-14 w-14 shrink-0 rounded-xl bg-black object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--color-accent)' }}>
+                    Parent Ecosystem &middot; Est. Feb 2022
+                  </p>
+                  <p className="text-xs font-bold text-black mt-0.5">
+                    Capvanta (Division 02) under Belvo Ventures Group (BVG)
+                  </p>
+                  <p className="text-[11px] text-black/55 mt-0.5 inline-flex items-center gap-1 group-hover:text-black transition-colors">
+                    Explore the 10-division ecosystem
+                    <ExternalLink className="h-3 w-3" />
+                  </p>
+                </div>
+              </a>
             </motion.div>
           </div>
 
@@ -176,8 +203,8 @@ export default function WhoWeAre() {
                             <ConnectionIcon className="h-4 w-4 text-white" />
                           </div>
                           <div>
-                            <h4 className="text-sm font-extrabold text-black">{currentConnection.label} Pipeline</h4>
-                            <span className="text-[10px] text-black/40">Connection Tier: Institutional & Trusted</span>
+                            <h4 className="text-sm font-extrabold text-black">{currentConnection.label}</h4>
+                            <span className="text-[10px] text-black/40">Belvo Ventures Group Integrated Division</span>
                           </div>
                         </div>
                         <div className="text-right rounded-xl px-3 py-1.5 border" style={{ backgroundColor: '#FFFFFF', borderColor: '#000000' }}>
@@ -190,9 +217,9 @@ export default function WhoWeAre() {
                   </AnimatePresence>
 
                   <div className="mt-4 pt-3 border-t border-black/10 flex items-center justify-between">
-                    <span className="text-[10px] text-black/40">Institutional-grade matchmaking</span>
-                    <a href="#contact" className="text-[10px] font-bold flex items-center gap-1" style={{ color: 'var(--color-accent-hover)' }}>
-                      Apply for Introductions
+                    <span className="text-[10px] text-black/40">500+ active interns supporting execution</span>
+                    <a href="/contact" className="text-[10px] font-bold flex items-center gap-1" style={{ color: 'var(--color-accent-hover)' }}>
+                      Apply for a Strategy Assessment
                       <ArrowRight className="h-3 w-3" />
                     </a>
                   </div>
@@ -221,9 +248,9 @@ export default function WhoWeAre() {
 
                 <div className="grid sm:grid-cols-3 gap-4">
                   {[
-                    { title: 'Growth-Ready', text: 'Operational frameworks and unit economics aligned for growth.', icon: Rocket },
-                    { title: 'Investment-Ready', text: 'Due diligence records, financial projections, and clear narratives.', icon: BarChart3 },
-                    { title: 'Future-Ready', text: 'Corporate governance systems to scale without leadership friction.', icon: Building2 },
+                    { title: 'Readiness-First', text: 'Milestone proof, clean unit economics, and honest stage diagnostics before investor outreach.', icon: Rocket },
+                    { title: 'Diligence-Ready', text: 'Cap tables reconciled to PAS-3/MGT-7/MGT-14, financial models, and FEMA/ROC data rooms.', icon: BarChart3 },
+                    { title: 'Ecosystem-Backed', text: 'Unified support across Fyndra, Verdict, Belvo Digital, and Belqora under one group.', icon: Building2 },
                   ].map((item, i) => {
                     const Icon = item.icon
                     return (

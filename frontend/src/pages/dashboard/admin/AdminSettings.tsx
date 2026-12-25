@@ -48,7 +48,7 @@ export default function AdminSettings() {
           <label className="block text-xs font-semibold uppercase tracking-wider text-medium-gray mb-1.5">Platform Name</label>
           <input value={platformName} onChange={e => setPlatformName(e.target.value)}
             className="w-full rounded-xl border border-border-gray bg-light-gray/50 px-4 py-3 text-sm text-charcoal placeholder:text-medium-gray/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/10 transition-all"
-            placeholder="Antara Global" />
+            placeholder="Capvanta" />
         </div>
 
         <div>
@@ -63,7 +63,7 @@ export default function AdminSettings() {
           <label className="block text-xs font-semibold uppercase tracking-wider text-medium-gray mb-1.5">Support Email</label>
           <input value={supportEmail} onChange={e => setSupportEmail(e.target.value)} type="email"
             className="w-full rounded-xl border border-border-gray bg-light-gray/50 px-4 py-3 text-sm text-charcoal placeholder:text-medium-gray/50 focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/10 transition-all"
-            placeholder="support@antaraglobal.com" />
+            placeholder="Enter support email" />
         </div>
       </motion.div>
 

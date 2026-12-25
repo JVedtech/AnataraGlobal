@@ -10,33 +10,33 @@ const ecosystemSteps = [
   {
     step: '01',
     icon: BookOpen,
-    title: 'Educate',
-    desc: 'Building awareness and knowledge that enables entrepreneurs and businesses to make informed decisions.',
-    points: ['Workshops', 'Webinars', 'Founder Sessions', 'Business Resources'],
+    title: 'Capvanta (Div 02)',
+    desc: 'Funding support, investor readiness diagnostics, capital strategy, fundraising CRM, and KYC data room structure.',
+    points: ['256-bit Strategy Assessment', 'Equity & non-dilutive fit', '14–28 week raise planning', '2026 Knowledge Hub'],
     color: 'emerald',
   },
   {
     step: '02',
     icon: Target,
-    title: 'Advise',
-    desc: 'Providing strategic guidance and business readiness support to strengthen business foundations.',
-    points: ['Strategic guidance', 'Business readiness support'],
+    title: 'Fyndra',
+    desc: 'Chartered accountancy, financial modeling, monthly MIS, unit economics hygiene, and statutory compliance support.',
+    points: ['3-statement modeling & MIS', 'Burn, CAC payback & NRR', 'GST, TDS & tax hygiene', 'Audit readiness support'],
     color: 'gold',
   },
   {
     step: '03',
     icon: Network,
-    title: 'Connect',
-    desc: 'Creating meaningful connections between businesses and relevant ecosystem participants.',
-    points: ['Advisors', 'Investors', 'Partners', 'Growth Opportunities'],
+    title: 'Verdict',
+    desc: 'Legal support, agreements, cap table reconciliation, and regulatory due diligence before investors open the data room.',
+    points: ['Co-founder & SHA/SSA review', 'PAS-3 / MGT-7 / MGT-14 fit', 'FEMA & ROC compliance', 'IP assignment & ESOP deeds'],
     color: 'emerald',
   },
   {
     step: '04',
     icon: TrendingUp,
-    title: 'Grow',
-    desc: 'Supporting businesses in achieving sustainable expansion and long-term value creation.',
-    points: ['Long-term value creation', 'Sustainable business expansion'],
+    title: 'Belvo Digital & Belqora',
+    desc: 'Execution engines for growth and product—strengthening acquisition economics and software scalability alongside your raise.',
+    points: ['Belvo Digital: marketing & growth', 'Belqora: software & product', '50-person team · 10 divisions', '1,000+ trained · 500+ interns'],
     color: 'gold',
   },
 ]
@@ -80,30 +80,30 @@ export default function Ecosystem() {
                 className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border text-white"
                 style={{ backgroundColor: '#000000', borderColor: '#000000' }}>
                 <Sparkles className="h-3.5 w-3.5" />
-                Ecosystem Model
+                Belvo Ventures Group Ecosystem
               </motion.div>
               <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
                 className="mt-6 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight" style={{ color: '#000000' }}>
-                Our Ecosystem<br />
-                <span style={{ color: 'var(--color-accent)' }}>Model</span>
+                10 Dedicated Divisions.<br />
+                <span style={{ color: 'var(--color-accent)' }}>One Unified System.</span>
               </motion.h1>
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-                className="mt-6 text-base sm:text-lg leading-relaxed max-w-xl min-h-[4.5rem]" style={{ color: 'rgba(0,0,0,0.6)' }}>
-                Antara Global follows a structured ecosystem approach that helps businesses gain knowledge, build strategic foundations, access opportunities, and achieve sustainable growth. Our model integrates strategic advisory, venture readiness, capital connectivity, and ecosystem partnerships into a seamless growth journey designed for startups and MSMEs.
+                className="mt-6 text-base sm:text-lg leading-relaxed max-w-xl min-h-[4.5rem]" style={{ color: 'rgba(0,0,0,0.65)' }}>
+                Founded in Mumbai in February 2022 by Hrishikesh Mishra, Belvo Ventures Group replaces fragmented freelancers with 10 specialized divisions, a 50-person team, and a nationwide internship initiative that has trained 1,000+ learners (500+ active interns). Capvanta operates as Division 02 (Funding Support &amp; Strategic Advisory).
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-8 flex flex-wrap gap-4">
-                <Link href="/services"
+                <Link href="/contact"
                   className="group inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold border-2 border-black shadow-lg transition-all duration-300 hover:scale-105"
                   style={{ backgroundColor: '#FFFFFF', color: '#000000' }}>
-                  Explore Services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Apply for a Strategy Assessment <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link href="/contact"
+                <a href="https://www.linkedin.com/in/hrishi-m-7865a13a7/" target="_blank" rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105"
                   style={{ backgroundColor: '#000000' }}
                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--color-accent)'}
                   onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#000000'}>
-                  Book Consultation
-                </Link>
+                  Connect With Founder on LinkedIn
+                </a>
               </motion.div>
             </div>
 
@@ -177,11 +177,11 @@ export default function Ecosystem() {
               <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: 'var(--color-accent-light)' }}>The Journey</span>
               <span className="h-px w-8" style={{ backgroundColor: 'var(--color-accent-light)' }} />
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight whitespace-nowrap text-white">
-              Educate → Advise → Connect → Grow
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+              Capvanta + Fyndra + Verdict + Digital + Belqora
             </h2>
-            <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.5)' }}>
-              A continuous loop of learning, strategy, connections, and expansion.
+            <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
+              Coordinated expertise across funding, finance, legal, marketing, and software inside Belvo Ventures Group.
             </p>
           </motion.div>
 
@@ -245,7 +245,7 @@ export default function Ecosystem() {
             <div className="inline-flex items-center gap-3 rounded-full px-6 py-3 text-[10px] sm:text-xs font-semibold whitespace-nowrap"
               style={{ backgroundColor: 'rgba(51,181,181,0.1)', border: '1px solid rgba(51,181,181,0.25)', color: 'var(--color-accent-light)' }}>
               <RefreshCw className="h-4 w-4 shrink-0" />
-              <span>Continuous Improvement Loop — After Grow, return to Educate</span>
+              <span>Belvo Ventures Group · 10 Divisions · 50 Team Members · 1,000+ Trained · 500+ Active Interns</span>
             </div>
           </motion.div>
         </div>

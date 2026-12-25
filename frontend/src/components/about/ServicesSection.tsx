@@ -1,83 +1,117 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { 
-  Building2, LineChart, Briefcase, CheckCircle2, 
-  ArrowRight, Sparkles, Scale
+import {
+  Building2, LineChart, Briefcase, CheckCircle2,
+  ArrowRight, Sparkles, Scale, BookOpen, Shield
 } from 'lucide-react'
 
 const services = [
   {
-    id: 'advisory',
+    id: 'readiness',
     icon: Building2,
-    title: 'Advisory & Incorporation',
-    subtitle: 'Company Registration & Strategy',
-    description: 'From company registration and DPIIT recognition to business model refinement and co-founder search, we build unshakeable foundations for ambitious founders.',
+    title: 'Venture Readiness Assessments',
+    subtitle: 'Strategy Assessment Intake',
+    description: 'Diagnosing product, traction, legal, and financial gaps through a confidential Strategy Assessment before you begin investor outreach.',
     benefits: [
-      'Company Registration (Pvt Ltd, LLP, Delaware/C-Corp)',
-      'Co-Founder Search & Executive Matching',
-      'Go-To-Market (GTM) & Market Positioning',
-      'Corporate Governance & Operational Strategy',
+      '256-bit encrypted Strategy Assessment intake',
+      'Product, traction & stage-reality gap diagnostics',
+      'Milestone proof review across Pre-Seed to Series A',
+      'Clear pre-raise remediation roadmap',
     ],
-    metric: '100%',
-    metricLabel: 'Statutory Compliance',
+    metric: '256-bit',
+    metricLabel: 'Encrypted Intake',
     primaryColor: 'var(--color-accent)',
     primaryFaded: 'rgba(0,128,129,0.15)',
   },
   {
-    id: 'valuation',
+    id: 'capital',
     icon: LineChart,
-    title: 'Valuation & Readiness',
-    subtitle: 'Startup Valuation & Modeling',
-    description: 'We calculate precise startup valuations (DCF, VC Method, Scorecard) and build institutional-grade 3-to-5 year financial models that withstand investor scrutiny.',
+    title: 'Capital Strategy & Fundraising Advisory',
+    subtitle: 'Equity & Non-Dilutive Fit',
+    description: 'Matching Pre-Seed, Seed, Series A, RBF, Venture Debt, NBFC working capital, invoice financing, and active grant options to stage reality.',
     benefits: [
-      'Startup Valuation (Pre & Post-Money Methodologies)',
-      'Dynamic 3-to-5 Year Integrated Financial Projections',
-      'Professional Pitch Deck & Investor Teaser',
-      'Unit Economics, CAC/LTV & Runway Optimization',
+      'Equity round planning (Pre-Seed, Seed, Series A)',
+      'Non-dilutive mix: RBF, Venture Debt & NBFC loans',
+      'Invoice financing & working capital structuring',
+      'Active grants (post-SISFS closure May 31, 2026)',
     ],
-    metric: '10x',
-    metricLabel: 'Faster Investor Review',
+    metric: '14–28w',
+    metricLabel: '2026 Raise Timeline',
     primaryColor: 'var(--color-accent-light)',
     primaryFaded: 'rgba(51,181,181,0.15)',
   },
   {
-    id: 'legal',
-    icon: Scale,
-    title: 'Legal & Due Diligence',
-    subtitle: 'Equity, ESOPs & Audit Prep',
-    description: 'We structure clean cap tables, design motivating ESOP pools, review shareholder agreements (SHA/SSA), and execute comprehensive investor due diligence readiness.',
+    id: 'crm',
+    icon: Briefcase,
+    title: 'Investor Pipeline & Fundraising CRM',
+    subtitle: 'Round Execution Tracking',
+    description: 'Tracking rounds, investor contacts, outreach waves, and follow-ups in one structured workspace instead of scattered spreadsheets.',
     benefits: [
-      'Legal & Equity Advisory (Cap Table & Vesting)',
-      'ESOP Pool Formulation & Allocation Policies',
-      'Virtual Data Room (VDR) & Diligence Prep',
-      'Term Sheet, SAFE & SHA/SSA Contract Advisory',
+      'Round-level stage and thesis alignment filters',
+      'Sequenced outreach waves & follow-up discipline',
+      'Centralized investor contact & note history',
+      'Built for 14–22w Pre-Seed & 18–28w Seed cycles',
     ],
-    metric: '0',
-    metricLabel: 'Diligence Red Flags',
+    metric: '1 Hub',
+    metricLabel: 'Pipeline Control',
     primaryColor: 'var(--color-accent)',
     primaryFaded: 'rgba(0,128,129,0.15)',
   },
   {
-    id: 'fundraising',
-    icon: Briefcase,
-    title: 'Fundraising & Mandates',
-    subtitle: 'Mandate Services & Venture Partners',
-    description: 'We support businesses across their entire fundraising journey with exclusive funding mandates, venture partner alliances, and direct access to institutional capital.',
+    id: 'dataroom',
+    icon: Shield,
+    title: 'Secure Document & KYC Data Room',
+    subtitle: 'Diligence Preparedness',
+    description: 'Organizing pitch decks, cap tables reconciled to PAS-3/MGT-7/MGT-14, financial models, and FEMA/ROC records for clean investor review.',
     benefits: [
-      'Full-Lifecycle Fundraising Support & Roadshows',
-      'Exclusive Funding Mandate Services',
-      'Venture Partner Opportunities & Sourcing',
-      'Warm Introductions to VC, Angels & Family Offices',
+      'Structured VDR for decks, teasers & MIS packs',
+      'Cap table reconciled to PAS-3 / MGT-7 / MGT-14',
+      'FEMA pricing norms, FC-GPR & ROC compliance files',
+      'Co-founder agreements, vesting & IP assignment logs',
     ],
-    metric: '$80M+',
-    metricLabel: 'Capital Network Access',
+    metric: 'KYC',
+    metricLabel: 'Audit-Structured Vault',
+    primaryColor: 'var(--color-accent-light)',
+    primaryFaded: 'rgba(51,181,181,0.15)',
+  },
+  {
+    id: 'msme',
+    icon: Scale,
+    title: 'MSME Financial Health & Compliance',
+    subtitle: 'Coordinated With Fyndra & Verdict',
+    description: 'Standardizing reporting, burn/runway discipline, and capital readiness for growing businesses through Belvo Ventures Group sister divisions.',
+    benefits: [
+      'Monthly MIS, P&L & burn/runway hygiene',
+      'Unit economics, CAC payback & margin tracking',
+      'NBFC working capital & invoice financing prep',
+      'CA & legal coordination via Fyndra & Verdict',
+    ],
+    metric: 'BVG',
+    metricLabel: 'Integrated Ecosystem',
+    primaryColor: 'var(--color-accent)',
+    primaryFaded: 'rgba(0,128,129,0.15)',
+  },
+  {
+    id: 'knowledge',
+    icon: BookOpen,
+    title: 'Strategic Advisory & Knowledge Hub',
+    subtitle: '2026 Frameworks & Insights',
+    description: 'Connecting founders with domain advisors and up-to-date 2026 regulatory, valuation, and fundraising frameworks—free of outdated hype.',
+    benefits: [
+      '2026 Indian market benchmarks (Tracxn 9M 2026)',
+      'SEBI Angel Fund AI transition & Angel Tax updates',
+      'Berkus, Scorecard, VC Method & dilution math guides',
+      'Access to BVG’s 10-division advisory ecosystem',
+    ],
+    metric: '2026',
+    metricLabel: 'Current Benchmarks',
     primaryColor: 'var(--color-accent-light)',
     primaryFaded: 'rgba(51,181,181,0.15)',
   },
 ]
 
 export default function ServicesSection() {
-  const [activeTab, setActiveTab] = useState('advisory')
+  const [activeTab, setActiveTab] = useState('readiness')
 
   const currentService = services.find((s) => s.id === activeTab) || services[0]
   const IconComponent = currentService.icon
@@ -102,7 +136,7 @@ export default function ServicesSection() {
             style={{ backgroundColor: 'rgba(51,181,181,0.08)', borderColor: 'rgba(51,181,181,0.2)', color: 'var(--color-accent-light)' }}
           >
             <Sparkles className="h-3.5 w-3.5" />
-            Comprehensive Advisory Suite
+            Capvanta Platform Modules
           </motion.div>
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
@@ -112,7 +146,7 @@ export default function ServicesSection() {
             className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight"
             style={{ color: '#FFFFFF' }}
           >
-            Empowering Growth at Every Stage
+            Readiness-First Modules for Founders &amp; MSMEs
           </motion.h2>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -120,9 +154,9 @@ export default function ServicesSection() {
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
             className="mt-4 text-base leading-relaxed"
-            style={{ color: 'rgba(255,255,255,0.55)' }}
+            style={{ color: 'rgba(255,255,255,0.6)' }}
           >
-            From company registration and startup valuation to legal advisory, diligence readiness, and exclusive fundraising mandates.
+            Every module inside Division 02 is built to replace fragmented guesswork with structured readiness, clean compliance, and disciplined capital strategy.
           </motion.p>
         </div>
 
@@ -237,7 +271,7 @@ export default function ServicesSection() {
                     href="/contact"
                     className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-white text-black transition-all duration-300 hover:scale-105 hover:bg-white/90"
                   >
-                    <span>Request Service Consultation</span>
+                    <span>Apply for a Strategy Assessment</span>
                     <ArrowRight className="h-4 w-4" />
                   </a>
                 </div>

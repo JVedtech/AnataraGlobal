@@ -10,73 +10,73 @@ import {
 const audienceTabs = [
   {
     id: 'startups',
-    label: 'Startups',
+    label: 'Early-Stage Founders',
     icon: Rocket,
     subGroups: [
       {
-        title: 'Early-Stage Ventures',
-        desc: 'Support for businesses building their foundation.',
-        points: ['Business strategy', 'Market validation', 'Business structure', 'Growth planning', 'Readiness assessment'],
+        title: 'Pre-Seed Ventures (14–22 Weeks)',
+        desc: 'For founders building wedge validation and preparing their first institutional raise.',
+        points: ['3-minute scannable pitch deck', 'Problem & wedge proof review', 'Runway timing (start with 7–8 months)', 'Dilution & cap table structuring', 'Readiness assessment & roadmap'],
       },
       {
-        title: 'Growth-Stage Startups',
-        desc: 'Supporting startups preparing for expansion and investment opportunities.',
-        points: ['Scaling strategy', 'Investor readiness', 'Financial planning', 'Fundraising preparation', 'Strategic partnerships'],
+        title: 'Seed-Stage Startups (18–28 Weeks)',
+        desc: 'Supporting revenue-generating startups navigating tighter 2026 diligence bars.',
+        points: ['Unit economics & CM2 / MRR review', '3–5 year dynamic financial model', 'PAS-3, MGT-7 & MGT-14 readiness', 'Runway timing (start with 9–10 months)', 'Stage-matched investor targeting'],
       },
       {
-        title: 'Innovation-Led Businesses',
-        desc: 'Supporting businesses building new solutions and market opportunities.',
-        points: ['Innovation strategy', 'Ecosystem connections', 'Growth opportunities', 'Market positioning'],
+        title: 'Series A Preparation',
+        desc: 'Structuring repeatable growth engines and institutional governance before outreach.',
+        points: ['LTV:CAC, NRR & burn multiple audits', 'ESOP pool & ownership math', 'Due diligence data room setup', 'Legal & FEMA review via Verdict', 'CA & MIS packs via Fyndra'],
       },
     ],
   },
   {
     id: 'msmes',
-    label: 'MSMEs',
+    label: 'MSMEs & SMEs',
     icon: Building2,
     subGroups: [
       {
-        title: 'Manufacturing Businesses',
-        desc: 'Support areas for manufacturing enterprises.',
-        points: ['Growth strategy', 'Operational improvement', 'Expansion planning', 'Business transformation'],
+        title: 'Working Capital & Credit',
+        desc: 'Structuring bankable profiles for established, cash-generating enterprises.',
+        points: ['NBFC working capital readiness', 'Cash flow & DSCR modeling', 'Financial statement cleanup', 'Lender-ready documentation'],
       },
       {
-        title: 'Service Enterprises',
-        desc: 'Support areas for service-based businesses.',
-        points: ['Market positioning', 'Process improvement', 'Scaling strategy', 'Business optimization'],
+        title: 'Invoice & Receivable Financing',
+        desc: 'Non-dilutive liquidity planning for B2B businesses managing long receivable cycles.',
+        points: ['Invoice discounting structuring', 'Receivables aging diagnostics', 'Working capital cycle optimization', 'Non-dilutive cost comparison'],
       },
       {
-        title: 'Family-Owned Businesses',
-        desc: 'Support areas for family enterprises.',
-        points: ['Business restructuring', 'Governance improvement', 'Succession planning', 'Long-term growth'],
+        title: 'Revenue-Based & Venture Debt',
+        desc: 'Evaluating equity-free growth capital for brands with predictable unit economics.',
+        points: ['RBF suitability modeling (D2C/SaaS)', 'Debt vs. equity dilution math', 'Repayment sensitivity stress-tests', 'Active grant screening (post-SISFS)'],
       },
       {
-        title: 'Export-Oriented Enterprises',
-        desc: 'Support areas for export-focused businesses.',
-        points: ['Expansion planning', 'Market opportunities', 'Strategic connections', 'Growth readiness'],
+        title: 'Governance & Expansion',
+        desc: 'Strengthening financial controls, compliance, and digital growth under BVG.',
+        points: ['GST/TDS & statutory compliance', 'Fyndra CA & MIS reporting', 'Verdict agreements & governance', 'Belvo Digital & Belqora support'],
       },
     ],
   },
   {
     id: 'emerging',
-    label: 'Emerging Businesses',
+    label: 'Advisors & Capital',
     icon: Lightbulb,
     industries: [
-      { icon: Heart, label: 'Healthcare Ventures', points: ['Growth planning', 'Business strategy', 'Ecosystem connections'] },
-      { icon: Cpu, label: 'Technology Companies', points: ['Scaling strategy', 'Innovation support', 'Strategic partnerships'] },
-      { icon: Cloud, label: 'SaaS Businesses', points: ['Growth systems', 'Market positioning', 'Investment readiness'] },
-      { icon: GraduationCap, label: 'EdTech Organizations', points: ['Business expansion', 'Strategic planning', 'Partnership opportunities'] },
-      { icon: ShoppingBag, label: 'D2C Brands', points: ['Brand growth', 'Market positioning', 'Business scalability'] },
-      { icon: HeartHandshake, label: 'Social Enterprises', points: ['Sustainable growth', 'Impact strategy', 'Ecosystem collaboration'] },
+      { icon: Heart, label: 'Direct Angel Investors', points: ['Pre-screened founder profiles', 'Verified stage & runway fit', 'Diligence-ready pitch narratives'] },
+      { icon: Cpu, label: 'SEBI Angel Funds', points: ['Accredited Investor alignment', 'Mar 31, 2027 transition aware', 'Structured PPM-ready packs'] },
+      { icon: Cloud, label: 'Micro-VCs & Pre-Seed Funds', points: ['Milestone-backed deal briefs', 'Clean cap tables & ESOP math', 'Reduced first-pass friction'] },
+      { icon: GraduationCap, label: 'Institutional VC Funds', points: ['Audit-ready data rooms', 'Unit economics & burn discipline', 'MCA, ROC & FEMA hygiene'] },
+      { icon: ShoppingBag, label: 'NBFC & Debt Partners', points: ['Revenue-verified MSME dossiers', 'Working capital cash schedules', 'Repayment coverage visibility'] },
+      { icon: HeartHandshake, label: 'BVG Sister Desks', points: ['Fyndra CA & compliance sync', 'Verdict legal & SHA coordination', 'Belvo Digital & Belqora execution'] },
     ],
   },
 ]
 
 const journeyStages = [
-  { stage: 'Stage 1', title: 'Foundation', desc: 'For early businesses building structure and direction.' },
-  { stage: 'Stage 2', title: 'Growth', desc: 'For businesses improving operations and market position.' },
-  { stage: 'Stage 3', title: 'Investment Readiness', desc: 'For businesses preparing for capital opportunities.' },
-  { stage: 'Stage 4', title: 'Expansion', desc: 'For businesses scaling through partnerships and ecosystems.' },
+  { stage: 'Stage 1', title: 'Readiness Diagnosis', desc: 'Benchmark stage metrics, runway, and dilution before pitching.' },
+  { stage: 'Stage 2', title: 'Model & Compliance', desc: 'Align financials, pitch narrative, and ROC/FEMA data rooms.' },
+  { stage: 'Stage 3', title: 'Structured Outreach', desc: 'Match with stage-appropriate equity, debt, or non-dilutive capital.' },
+  { stage: 'Stage 4', title: 'Scale & Follow-On', desc: 'Track burn multiple, unit economics, and post-close execution.' },
 ]
 
 function GrowthChart() {
@@ -223,7 +223,7 @@ function GrowthChart() {
         className="absolute top-[6%] right-[4%] flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold shadow-lg pointer-events-none"
         style={{ backgroundColor: '#FFFFFF', color: 'var(--color-accent)' }}>
         <TrendingUp className="h-3.5 w-3.5" />
-        +84% Growth
+        14–28w Prep Track
       </motion.div>
     </div>
   )
@@ -247,32 +247,32 @@ export default function TargetAudience() {
                 className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border mb-6"
                 style={{ backgroundColor: 'rgba(51,181,181,0.08)', borderColor: 'rgba(51,181,181,0.2)', color: 'var(--color-accent-light)' }}>
                 <Sparkles className="h-3.5 w-3.5" />
-                Target Audience
+                Who Capvanta Serves
               </motion.div>
               <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight" style={{ color: '#000000' }}>
-                Empowering Businesses<br />
-                <span style={{ color: 'var(--color-accent)' }}>At Every Growth Stage</span>
+                Built For Founders,<br />
+                <span style={{ color: 'var(--color-accent)' }}>MSMEs & Capital Partners</span>
               </motion.h1>
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
                 className="mt-6 text-base sm:text-lg leading-relaxed max-w-xl" style={{ color: 'rgba(0,0,0,0.6)' }}>
-                Antara Global works with startups, MSMEs, entrepreneurs, and emerging businesses by providing strategic guidance, venture readiness support, financial knowledge, and access to growth opportunities.
+                Capvanta — Division 02 of Belvo Ventures Group — equips early-stage startups, cash-generating MSMEs, and capital providers with structured investor readiness, financial clarity, and coordinated advisory across CA, legal, digital, and product teams.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-8 flex flex-wrap gap-4">
-                <Link href="/services"
+                <Link href="/contact"
                   className="group inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg hover:shadow-xl hover:scale-105 transition-all duration-300"
                   style={{ backgroundColor: '#000000' }}
                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--color-accent)'}
                   onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#000000'}>
-                  Explore Our Solutions <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                  Apply for a Strategy Assessment <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
-                <Link href="/contact"
+                <Link href="/ecosystem"
                   className="inline-flex items-center gap-2.5 rounded-xl border px-6 py-3.5 text-sm font-semibold hover:scale-105 transition-all duration-300"
                   style={{ backgroundColor: '#FFFFFF', borderColor: 'rgba(0,0,0,0.12)', color: 'rgba(0,0,0,0.6)' }}
                   onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
                   onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.12)'; e.currentTarget.style.color = 'rgba(0,0,0,0.6)' }}>
                   <Play className="h-4 w-4" />
-                  Book Consultation
+                  Connect with Belvo Ventures Group
                 </Link>
               </motion.div>
             </div>
@@ -296,7 +296,7 @@ export default function TargetAudience() {
               Solutions For Every Business
             </h2>
             <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(0,0,0,0.5)' }}>
-              Every business journey is different. Antara Global supports organizations at different stages by providing the right combination of strategy, knowledge, partnerships, and ecosystem access.
+              Every stage carries different diligence bars. Capvanta aligns strategy, financial modeling, compliance, and ecosystem execution inside Belvo Ventures Group before you approach capital.
             </p>
           </motion.div>
 

@@ -45,15 +45,30 @@ export default function ContactSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (!name || !email || !message) return
+    const trimmedName = name.trim()
+    const trimmedEmail = email.trim()
+    const trimmedMessage = message.trim()
+
+    if (!trimmedName) {
+      setErrorMsg('Please enter your full name.')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMsg('Please enter a valid email address.')
+      return
+    }
+    if (!trimmedMessage) {
+      setErrorMsg('Please describe how we can help.')
+      return
+    }
     setErrorMsg('')
 
     createLead.mutate(
       {
-        name,
-        email,
-        company: startup || undefined,
-        notes: message,
+        name: trimmedName,
+        email: trimmedEmail,
+        company: startup.trim() || undefined,
+        notes: trimmedMessage,
       },
       {
         onError: (err: any) => {
@@ -93,15 +108,15 @@ export default function ContactSection() {
             className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border mb-4"
             style={{ backgroundColor: 'rgba(253,124,6,0.08)', borderColor: 'rgba(253,124,6,0.2)', color: '#FD7C06' }}>
             <Calendar className="h-3.5 w-3.5" style={{ color: '#FD7C06' }} />
-            Strategic Advisory
+            Capvanta · Division 02 of Belvo Ventures Group
           </motion.div>
-          <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+          <motion.h1 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
             className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight" style={{ color: '#000000' }}>
-            Connect With <span style={{ color: '#FD7C06' }}>Our Advisors</span>
-          </motion.h2>
+            Apply for a <span style={{ color: '#FD7C06' }}>Strategy Assessment</span>
+          </motion.h1>
           <motion.p initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 }}
             className="mt-4 text-lg" style={{ color: 'rgba(0,0,0,0.5)' }}>
-            Calculate your startup's venture readiness score and apply for a strategy assessment round.
+            Benchmark your startup or MSME readiness and connect with Belvo Ventures Group for structured capital strategy feedback.
           </motion.p>
         </div>
 
@@ -205,15 +220,15 @@ export default function ContactSection() {
 
               <AnimatePresence mode="wait">
                 {formState !== 'success' ? (
-                  <motion.form key="form" onSubmit={handleSubmit} className="space-y-6"
+                  <motion.form key="form" onSubmit={handleSubmit} noValidate className="space-y-6"
                     initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
                     <div className="pb-4" style={{ borderBottom: '1px solid rgba(253,124,6,0.15)' }}>
-                      <h3 className="text-xl font-bold" style={{ color: '#000000' }}>Confidential Strategy Session</h3>
-                      <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.5)' }}>Our partners review applications weekly. Strategy assessments are protected under standard NDA.</p>
+                      <h3 className="text-xl font-bold" style={{ color: '#000000' }}>Confidential Strategy Assessment</h3>
+                      <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.5)' }}>Reviewed by the Capvanta desk under Belvo Ventures Group. Share your stage, goals, and timeline below.</p>
                     </div>
 
                     {errorMsg && (
-                      <div className="flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold"
+                      <div role="alert" className="flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold"
                         style={{ backgroundColor: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', color: '#EF4444' }}>
                         <AlertCircle className="h-4 w-4 shrink-0" />
                         {errorMsg}
@@ -271,7 +286,7 @@ export default function ContactSection() {
                         style={{ backgroundColor: '#000000' }}
                         onMouseEnter={(e) => { if (!e.currentTarget.disabled) e.currentTarget.style.backgroundColor = '#FD7C06' }}
                         onMouseLeave={(e) => { if (!e.currentTarget.disabled) e.currentTarget.style.backgroundColor = '#000000' }}>
-                        {formState === 'submitting' ? 'Submitting...' : 'Apply for Strategy Assessment'}
+                        {formState === 'submitting' ? 'Submitting...' : 'Apply for a Strategy Assessment'}
                         <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                       </button>
                     </div>
@@ -297,7 +312,7 @@ export default function ContactSection() {
                       <ul className="space-y-2.5 text-xs" style={{ color: 'rgba(0,0,0,0.5)' }}>
                         <li className="flex gap-2">
                           <span className="h-1.5 w-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: '#CEA041' }} />
-                          An Antara advisor will review your submitted files within 24 hours.
+                          A Capvanta advisor will review your submission and readiness profile.
                         </li>
                         <li className="flex gap-2">
                           <span className="h-1.5 w-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: '#CEA041' }} />

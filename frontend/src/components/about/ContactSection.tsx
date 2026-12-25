@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, Shield, CheckCircle, Sparkles, Calculator, Building } from 'lucide-react'
+import { ArrowRight, Shield, CheckCircle, Sparkles, Calculator, Building, AlertCircle } from 'lucide-react'
 
 type Stage = 'concept' | 'mvp' | 'traction' | 'scaling'
 
-const API_BASE = import.meta.env.VITE_API_URL?.replace(/\/+$/, '') || 'http://localhost:5001/api'
+const API_BASE = import.meta.env.VITE_API_URL?.replace(/\/+$/, '') || '/api'
 
 export default function ContactSection() {
   const [stage, setStage] = useState<Stage>('mvp')
@@ -18,6 +18,7 @@ export default function ContactSection() {
   const [startup, setStartup] = useState('')
   const [message, setMessage] = useState('')
   const [formState, setFormState] = useState<'idle' | 'submitting' | 'success'>('idle')
+  const [errorMsg, setErrorMsg] = useState('')
 
   let score = 0
   if (stage === 'concept') score += 15
@@ -44,16 +45,49 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!name || !email) return
+    const trimmedName = name.trim()
+    const trimmedEmail = email.trim()
+    const trimmedMessage = message.trim()
+
+    if (!trimmedName) {
+      setErrorMsg('Please enter your full name.')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setErrorMsg('Please enter a valid email address.')
+      return
+    }
+    if (!trimmedMessage) {
+      setErrorMsg('Please tell us how we can help.')
+      return
+    }
+
+    setErrorMsg('')
     setFormState('submitting')
     try {
-      await fetch(`${API_BASE}/crm/leads`, {
+      const res = await fetch(`${API_BASE}/crm/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, company: startup || undefined, notes: message }),
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          company: startup.trim() || undefined,
+          notes: trimmedMessage,
+        }),
       })
+      if (!res.ok) {
+        let serverMessage = 'Unable to submit your request right now. Please try again.'
+        try {
+          const data = await res.json()
+          if (data?.message) serverMessage = data.message
+        } catch { /* ignore invalid JSON */ }
+        setErrorMsg(serverMessage)
+        setFormState('idle')
+        return
+      }
       setFormState('success')
     } catch {
+      setErrorMsg('Network error while submitting your request. Please check your connection and try again.')
       setFormState('idle')
     }
   }
@@ -65,8 +99,15 @@ export default function ContactSection() {
       <div className="absolute bottom-1/3 right-10 w-64 h-64 rounded-full blur-3xl" style={{ backgroundColor: 'rgba(51,181,181,0.04)' }} />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-3xl mx-auto mb-16 lg:mb-24">
-
+        <div className="text-center max-w-3xl mx-auto mb-12 lg:mb-16">
+          <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border mb-4"
+            style={{ backgroundColor: 'rgba(0,128,129,0.08)', borderColor: 'rgba(0,128,129,0.2)', color: 'var(--color-accent)' }}>
+            <Sparkles className="h-3.5 w-3.5" />
+            Capvanta · Division 02 of Belvo Ventures Group
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight" style={{ color: '#000000' }}>
+            Check Your Readiness &amp; <span style={{ color: 'var(--color-accent)' }}>Apply</span>
+          </h2>
         </div>
 
         <div className="grid lg:grid-cols-12 gap-12 items-stretch">
@@ -145,8 +186,8 @@ export default function ContactSection() {
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'rgba(0,0,0,0.4)' }}>Readiness Score</span>
                   <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="text-4xl font-extrabold transition-colors duration-300" style={{ color: getScoreColor(score) }}>
-                      {score}%
+                    <span className="text-4xl font-extrabold transition-colors duration-300" style={{ color: getScoreColor(Math.min(score, 100)) }}>
+                      {Math.min(score, 100)}%
                     </span>
                     <span className="text-xs" style={{ color: 'rgba(0,0,0,0.4)' }}>/ 100</span>
                   </div>
@@ -176,12 +217,23 @@ export default function ContactSection() {
 
               <AnimatePresence mode="wait">
                 {formState !== 'success' ? (
-                  <motion.form key="form" onSubmit={handleSubmit} className="space-y-6"
+                  <motion.form key="form" onSubmit={handleSubmit} noValidate className="space-y-6"
                     initial={{ opacity: 1 }} exit={{ opacity: 0 }}>
                     <div className="pb-4" style={{ borderBottom: '1px solid rgba(0,128,129,0.15)' }}>
-                      <h3 className="text-xl font-bold" style={{ color: '#000000' }}>Confidential Strategy Session</h3>
-                      <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.5)' }}>Our partners review applications weekly. Strategy assessments are protected under standard NDA.</p>
+                      <h3 className="text-xl font-bold" style={{ color: '#000000' }}>Apply for a Strategy Assessment</h3>
+                      <p className="text-xs mt-1" style={{ color: 'rgba(0,0,0,0.5)' }}>Confidential intake reviewed by the Capvanta desk under Belvo Ventures Group. No guaranteed funding claims — just honest readiness feedback.</p>
                     </div>
+
+                    {errorMsg && (
+                      <div
+                        role="alert"
+                        className="flex items-center gap-2 rounded-xl px-4 py-3 text-xs font-semibold"
+                        style={{ backgroundColor: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.2)', color: '#DC2626' }}
+                      >
+                        <AlertCircle className="h-4 w-4 shrink-0" />
+                        <span>{errorMsg}</span>
+                      </div>
+                    )}
 
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
@@ -234,7 +286,7 @@ export default function ContactSection() {
                         style={{ backgroundColor: '#000000' }}
                         onMouseEnter={(e) => { if (!e.currentTarget.disabled) e.currentTarget.style.backgroundColor = 'var(--color-accent)' }}
                         onMouseLeave={(e) => { if (!e.currentTarget.disabled) e.currentTarget.style.backgroundColor = '#000000' }}>
-                        {formState === 'submitting' ? 'Submitting...' : 'Apply for Strategy Assessment'}
+                        {formState === 'submitting' ? 'Submitting...' : 'Apply for a Strategy Assessment'}
                         <ArrowRight className="h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
                       </button>
                     </div>
@@ -260,7 +312,7 @@ export default function ContactSection() {
                       <ul className="space-y-2.5 text-xs" style={{ color: 'rgba(0,0,0,0.5)' }}>
                         <li className="flex gap-2">
                           <span className="h-1.5 w-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: 'var(--color-accent-light)' }} />
-                          An Antara advisor will review your submitted files within 24 hours.
+                          A Capvanta advisor will review your submission and readiness profile.
                         </li>
                         <li className="flex gap-2">
                           <span className="h-1.5 w-1.5 rounded-full mt-1.5 shrink-0" style={{ backgroundColor: 'var(--color-accent-light)' }} />

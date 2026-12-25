@@ -571,7 +571,7 @@ router.post('/auth/forgot-password', async (req: Request, res: Response) => {
     });
 
     // Send reset URL with code
-    const resetUrl = `http://localhost:5173/reset-password?token=${otpCode}`;
+    const resetUrl = `${process.env.FRONTEND_URL || 'http://localhost:3000'}/reset-password?token=${otpCode}`;
     await sendEmail({
       to: email,
       subject: 'Reset your Antara password',
@@ -775,9 +775,17 @@ router.post('/auth/refresh', async (req: Request, res: Response) => {
 // CRM: Create lead (public - from contact forms)
 router.post('/crm/leads', async (req: Request, res: Response) => {
   try {
-    const { name, email, phone, company, notes } = req.body;
+    const name = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+    const email = typeof req.body?.email === 'string' ? req.body.email.trim() : '';
+    const phone = typeof req.body?.phone === 'string' ? req.body.phone.trim() || undefined : undefined;
+    const company = typeof req.body?.company === 'string' ? req.body.company.trim() || undefined : undefined;
+    const notes = typeof req.body?.notes === 'string' ? req.body.notes.trim() || undefined : undefined;
     if (!name || !email) {
       res.status(400).json({ status: 'fail', message: 'Name and email are required' });
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      res.status(400).json({ status: 'fail', message: 'Valid email is required' });
       return;
     }
     const lead = await prisma.crmLead.create({
@@ -819,7 +827,7 @@ router.get('/events/my-registrations', authenticate, async (req: AuthenticatedRe
 
 router.get('/events/:id', async (req: Request, res: Response) => {
   try {
-    const event = await prisma.platformEvent.findUnique({ where: { id: req.params.id } });
+    const event = await prisma.platformEvent.findUnique({ where: { id: String(req.params.id) } });
     if (!event) return res.status(404).json({ status: 'fail', message: 'Event not found' });
     res.json({ status: 'success', data: event });
   } catch (error: any) {
@@ -830,11 +838,11 @@ router.get('/events/:id', async (req: Request, res: Response) => {
 router.post('/events/:id/register', authenticate, async (req: AuthenticatedRequest, res: Response) => {
   try {
     const existing = await prisma.eventRegistration.findUnique({
-      where: { eventId_userId: { eventId: req.params.id, userId: req.user!.id } },
+      where: { eventId_userId: { eventId: String(req.params.id), userId: req.user!.id } },
     });
     if (existing) return res.status(400).json({ status: 'fail', message: 'Already registered' });
     const registration = await prisma.eventRegistration.create({
-      data: { eventId: req.params.id, userId: req.user!.id },
+      data: { eventId: String(req.params.id), userId: req.user!.id },
     });
     res.status(201).json({ status: 'success', data: registration });
   } catch (error: any) {
@@ -845,7 +853,7 @@ router.post('/events/:id/register', authenticate, async (req: AuthenticatedReque
 router.delete('/events/:id/register', authenticate, async (req: AuthenticatedRequest, res: Response) => {
   try {
     await prisma.eventRegistration.delete({
-      where: { eventId_userId: { eventId: req.params.id, userId: req.user!.id } },
+      where: { eventId_userId: { eventId: String(req.params.id), userId: req.user!.id } },
     });
     res.json({ status: 'success', data: null });
   } catch (error: any) {
@@ -872,11 +880,11 @@ router.get('/knowledge', async (req: Request, res: Response) => {
 router.get('/knowledge/:id', async (req: Request, res: Response) => {
   try {
     const article = await prisma.knowledgeArticle.findUnique({
-      where: { id: req.params.id }, include: { category: true },
+      where: { id: String(req.params.id) }, include: { category: true },
     });
     if (!article) return res.status(404).json({ status: 'fail', message: 'Article not found' });
     await prisma.knowledgeArticle.update({
-      where: { id: req.params.id }, data: { viewCount: { increment: 1 } },
+      where: { id: String(req.params.id) }, data: { viewCount: { increment: 1 } },
     });
     res.json({ status: 'success', data: article });
   } catch (error: any) {
@@ -887,14 +895,14 @@ router.get('/knowledge/:id', async (req: Request, res: Response) => {
 router.post('/knowledge/:id/bookmark', authenticate, async (req: AuthenticatedRequest, res: Response) => {
   try {
     const existing = await prisma.userBookmark.findUnique({
-      where: { userId_articleId: { userId: req.user!.id, articleId: req.params.id } },
+      where: { userId_articleId: { userId: req.user!.id, articleId: String(req.params.id) } },
     });
     if (existing) {
       await prisma.userBookmark.delete({ where: { id: existing.id } });
       return res.json({ status: 'success', data: { bookmarked: false } });
     }
     await prisma.userBookmark.create({
-      data: { userId: req.user!.id, articleId: req.params.id },
+      data: { userId: req.user!.id, articleId: String(req.params.id) },
     });
     res.json({ status: 'success', data: { bookmarked: true } });
   } catch (error: any) {
@@ -926,7 +934,7 @@ router.get('/fundraising/rounds', async (req: AuthenticatedRequest, res: Respons
 router.get('/fundraising/rounds/:id', async (req: AuthenticatedRequest, res: Response) => {
   try {
     const project = await prisma.fundraisingProject.findFirst({
-      where: { id: req.params.id, founder: { userId: req.user!.id } },
+      where: { id: String(req.params.id), founder: { userId: req.user!.id } },
       include: { investors: true },
     });
     if (!project) return res.status(404).json({ status: 'fail', message: 'Round not found' });
@@ -952,7 +960,7 @@ router.post('/fundraising/rounds', async (req: AuthenticatedRequest, res: Respon
 router.put('/fundraising/rounds/:id', async (req: AuthenticatedRequest, res: Response) => {
   try {
     const project = await prisma.fundraisingProject.updateMany({
-      where: { id: req.params.id, founder: { userId: req.user!.id } },
+      where: { id: String(req.params.id), founder: { userId: req.user!.id } },
       data: req.body,
     });
     if (project.count === 0) return res.status(404).json({ status: 'fail', message: 'Round not found' });
@@ -989,7 +997,7 @@ router.post('/fundraising/investors', async (req: AuthenticatedRequest, res: Res
 router.put('/fundraising/investors/:id/stage', async (req: AuthenticatedRequest, res: Response) => {
   try {
     const investor = await prisma.fundraisingInvestor.update({
-      where: { id: req.params.id },
+      where: { id: String(req.params.id) },
       data: { status: req.body.stage },
     });
     res.json({ status: 'success', data: investor });
@@ -3218,7 +3226,7 @@ router.post('/documents/:id/share', authenticate, async (req: AuthenticatedReque
 
     // Send email invite notification dynamically
     const senderName = `${req.user!.firstName} ${req.user!.lastName}`;
-    const accessUrl = `${process.env.FRONTEND_URL || 'http://localhost:5173'}/dashboard/founder/documents`;
+    const accessUrl = `${process.env.FRONTEND_URL || 'http://localhost:3000'}/dashboard/founder/documents`;
 
     await sendEmail({
       to: email,

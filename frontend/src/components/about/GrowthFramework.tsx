@@ -2,11 +2,11 @@ import { motion } from 'framer-motion'
 import { ArrowRight, Sparkles, Building2, Compass, ShieldCheck, TrendingUp, Globe } from 'lucide-react'
 
 const flowSteps = [
-  { step: '01', icon: Building2, label: 'Business' },
-  { step: '02', icon: Compass, label: 'Strategy' },
-  { step: '03', icon: ShieldCheck, label: 'Readiness' },
-  { step: '04', icon: TrendingUp, label: 'Capital' },
-  { step: '05', icon: Globe, label: 'Growth' },
+  { step: '01', icon: Building2, label: 'Capvanta (Div 02)' },
+  { step: '02', icon: Compass, label: 'Fyndra (CA & Fin)' },
+  { step: '03', icon: ShieldCheck, label: 'Verdict (Legal)' },
+  { step: '04', icon: TrendingUp, label: 'Belvo Digital' },
+  { step: '05', icon: Globe, label: 'Belqora (Tech)' },
 ]
 
 export default function GrowthFramework() {
@@ -25,23 +25,23 @@ export default function GrowthFramework() {
         >
           <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border mb-4 text-white" style={{ backgroundColor: '#000000', borderColor: '#000000' }}>
             <Sparkles className="h-3.5 w-3.5" />
-            Premium Ecosystem Services
+            Unified 10-Division Ecosystem
           </span>
           <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            <span style={{ color: 'var(--color-accent)' }}>Strategic Guidance.</span><br />
-            <span style={{ color: 'var(--color-accent)' }}>Capital Readiness.</span><br />
-            <span style={{ color: 'var(--color-accent)' }}>Sustainable Growth.</span>
+            <span style={{ color: 'var(--color-accent)' }}>One Group.</span><br />
+            <span style={{ color: 'var(--color-accent)' }}>Five Core Sister Desks.</span><br />
+            <span style={{ color: 'var(--color-accent)' }}>Zero Fragmentation.</span>
           </h2>
-          <p className="mt-5 text-base leading-relaxed max-w-2xl mx-auto" style={{ color: 'rgba(0,0,0,0.6)' }}>
-            Antara Global helps businesses strengthen their foundations, prepare for opportunities, connect with relevant ecosystems, and build scalable growth through strategy, knowledge, partnerships, and capital connectivity.
+          <p className="mt-5 text-base leading-relaxed max-w-2xl mx-auto" style={{ color: 'rgba(0,0,0,0.65)' }}>
+            Instead of stitching together a separate freelancer, CA, lawyer, and cold emailer, Capvanta connects founders across Belvo Ventures Group&rsquo;s integrated operating divisions—built since February 2022 in Mumbai.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <a href="#consultation" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg hover:scale-105 transition-all duration-300" style={{ backgroundColor: '#000000' }}>
-              Book Consultation
+            <a href="/contact" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg hover:scale-105 transition-all duration-300" style={{ backgroundColor: '#000000' }}>
+              Apply for a Strategy Assessment
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="#services" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg hover:scale-105 transition-all duration-300" style={{ backgroundColor: '#000000' }}>
-              Explore Our Ecosystem
+            <a href="/ecosystem" className="inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg hover:scale-105 transition-all duration-300" style={{ backgroundColor: '#000000' }}>
+              Connect with Belvo Ventures Group
               <ArrowRight className="h-4 w-4" />
             </a>
           </div>
@@ -61,8 +61,8 @@ export default function GrowthFramework() {
           <div className="relative">
             <div className="flex items-center gap-3 mb-8 pb-5" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
               <div className="flex h-7 w-7 items-center justify-center rounded-lg text-xs font-bold border" style={{ backgroundColor: '#000000', borderColor: 'var(--color-accent)', color: '#FFFFFF' }}>∞</div>
-              <h3 className="text-sm font-bold text-white tracking-wide">Ecosystem Flow</h3>
-              <span className="text-[10px] text-white/50 ml-auto hidden sm:block">From foundation to growth</span>
+              <h3 className="text-sm font-bold text-white tracking-wide">Belvo Ventures Group Core Divisions</h3>
+              <span className="text-[10px] text-white/55 ml-auto hidden sm:block">50-person team · 1,000+ learners trained</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">

@@ -85,7 +85,7 @@ export default function KnowledgeHub() {
               transition={{ delay: 0.25 }}
               className="mt-2 text-sm sm:text-base text-black/75 leading-relaxed max-w-xl"
             >
-              Capvanta empowers high-growth founders and executives with actionable research, valuation frameworks, fundraising playbooks, and equity advisory insights.
+              Practical playbooks from Capvanta (Division 02 of Belvo Ventures Group) covering Indian fundraising stages, SEBI regulations, investor readiness, valuation math, and capital efficiency.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -94,20 +94,47 @@ export default function KnowledgeHub() {
               className="mt-8 flex flex-wrap gap-4"
             >
               <Link
-                href="/blogs"
+                href="/contact"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm text-white shadow-lg transition-all duration-300 hover:scale-105"
                 style={{ backgroundColor: '#31274F' }}
               >
-                <span>Read Published Blogs</span>
+                <span>Apply for a Strategy Assessment</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/contact"
+                href="/blogs"
                 className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-white border border-black/15 text-black shadow-md transition-all duration-300 hover:scale-105"
               >
-                Schedule an Advisory Session
+                Read Published Blogs
               </Link>
             </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2026 Indian Market & Regulatory Snapshot */}
+      <section className="relative py-10 bg-[#31274F] text-white overflow-hidden">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div>
+              <span className="text-[11px] font-bold uppercase tracking-widest text-[#FD7C06]">2026 India Market Context</span>
+              <p className="text-xs text-white/75 mt-1 max-w-md">
+                Key verified benchmarks every founder should factor in before opening a round. Angel Tax (Section 56(2)(viib)) is permanently abolished; SEBI Angel Funds transition to Accredited Investors by March 31, 2027.
+              </p>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 lg:gap-6">
+              {[
+                { value: '$10.3B', label: '9M 2026 Tech Funding (+6–7%)' },
+                { value: '-37%', label: 'Seed Funding ($698M)' },
+                { value: '14–28 wks', label: 'Pre-Seed 14–22 · Seed 18–28' },
+                { value: 'May 31, 2026', label: 'SISFS Closed to New Apps' },
+              ].map((item) => (
+                <div key={item.label} className="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+                  <div className="text-base sm:text-lg font-extrabold text-white">{item.value}</div>
+                  <div className="text-[11px] text-white/70 mt-0.5 leading-snug">{item.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -158,7 +185,7 @@ export default function KnowledgeHub() {
                 <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between">
                   <span className="text-xs font-bold text-black/70">{blog.author.name}</span>
                   <Link
-                    href="/blogs"
+                    href={`/blog/${blog.slug}`}
                     className="text-xs font-black text-[#31274F] hover:text-[#FD7C06] inline-flex items-center gap-1"
                   >
                     Read <ArrowRight className="h-3 w-3" />
@@ -194,7 +221,7 @@ export default function KnowledgeHub() {
                   <ul className="space-y-3">
                     {cat.items.map((item) => (
                       <li key={item.label}>
-                        <a
+                        <Link
                           href={item.href}
                           className="group flex items-center justify-between rounded-xl border border-black/10 bg-[#FFF8F2] px-5 py-3.5 hover:border-[#31274F] hover:shadow-md transition-all duration-200"
                         >
@@ -202,7 +229,7 @@ export default function KnowledgeHub() {
                             {item.label}
                           </span>
                           <ArrowRight className="h-4 w-4 text-black/30 group-hover:text-[#31274F] group-hover:translate-x-0.5 transition-all duration-200" />
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
