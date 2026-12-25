@@ -4,41 +4,41 @@ import { Flag, Building2, Globe2, CheckCircle2 } from 'lucide-react'
 const phases = [
   {
     icon: Flag,
-    phase: 'Phase 01',
-    title: 'Foundation & Advisory Ecosystem',
-    desc: 'Building the foundation by helping businesses become structured, prepared, and growth-ready.',
+    phase: 'Phase 01 · Feb 2022–2025',
+    title: 'Mumbai Advisory to 10-Division Group',
+    desc: 'Evolved from freelance founder advisory in Mumbai into Belvo Ventures Group—a 10-division ecosystem backed by a 50-person team.',
     points: [
-      'Advisory Services',
-      'Funding Readiness Assessments',
-      'Fundraising Support',
-      'Workshops & Events',
-      'Knowledge Hub',
-      'Partner Network Development',
+      'Capvanta (Division 02) funding support',
+      'Fyndra (CA & financial modeling)',
+      'Verdict (legal & due diligence)',
+      'Belvo Digital (marketing & growth)',
+      'Belqora (software & product)',
+      '1,000+ learners trained nationwide',
     ],
   },
   {
     icon: Building2,
-    phase: 'Phase 02',
-    title: 'Digital Ecosystem Expansion',
-    desc: 'Creating technology-enabled tools to improve business collaboration and ecosystem access.',
+    phase: 'Phase 02 · 2026 Focus',
+    title: 'Readiness-First Digital Platform',
+    desc: 'Standardizing encrypted intake, structured diligence vaults, and CRM execution across India’s selective 2026 funding market.',
     points: [
-      'Founder Dashboard',
-      'Investor Engagement Portal',
-      'Advisory Progress Tracking',
-      'Document Management System',
-      'Ecosystem Marketplace',
+      '256-bit encrypted Strategy Assessment',
+      'Investor Pipeline & Fundraising CRM',
+      'KYC & PAS-3/MGT-7/FEMA Data Room',
+      'MSME Financial Health workflows',
+      '2026 Knowledge Hub & regulatory briefs',
     ],
   },
   {
     icon: Globe2,
-    phase: 'Phase 03',
-    title: 'Global Growth Network',
-    desc: 'Building a global platform connecting businesses, knowledge, innovation, and capital.',
+    phase: 'Phase 03 · Forward',
+    title: 'Deeper Capital & Talent Connectivity',
+    desc: 'Expanding stage-matched capital options and founder-ready execution support ahead of SEBI’s March 31, 2027 Accredited Investor transition.',
     points: [
-      'Venture Readiness Platform',
-      'Global Strategic Partnerships',
-      'Innovation & Capital Network Expansion',
-      'Technology-Enabled Ecosystem Services',
+      'Expanded RBF, debt & grant readiness',
+      'SEBI Angel Fund (AI) alignment prep',
+      'Nationwide intern talent scaling (500+ active)',
+      'Stronger multi-division founder outcomes',
     ],
   },
 ]
@@ -60,15 +60,15 @@ export default function FutureRoadmap() {
           <div className="flex items-center justify-center gap-3 mb-4">
             <span className="h-px w-8" style={{ backgroundColor: 'var(--color-accent)' }} />
             <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: 'var(--color-accent)' }}>
-              Future Roadmap
+              Growth &amp; Roadmap
             </span>
             <span className="h-px w-8" style={{ backgroundColor: 'var(--color-accent)' }} />
           </div>
           <h2 id="roadmap-heading" className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight" style={{ color: '#000000' }}>
-            Building The Future Business Ecosystem
+            From Mumbai Advisory to 10 Integrated Divisions
           </h2>
-          <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(0,0,0,0.5)' }}>
-            A deliberate, three-phase expansion designed to compound trust, reach, and capital access over time.
+          <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(0,0,0,0.55)' }}>
+            How Capvanta and Belvo Ventures Group are building disciplined, readiness-first infrastructure for Indian startups and MSMEs.
           </p>
         </motion.div>
 

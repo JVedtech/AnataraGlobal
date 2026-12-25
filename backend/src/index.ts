@@ -35,7 +35,7 @@ import { sendEmail } from './services/email';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 3000;
 
 // Enable CORS with origins matching frontend configurations
 app.use(cors({
@@ -107,6 +107,22 @@ app.post('/api/v1/notifications/send-test', async (req: Request, res: Response) 
   }
 });
 
+import path from 'path';
+import fs from 'fs';
+import { isDatabaseConfigured } from './config/db';
+import { startExpiryAlertScheduler } from './services/expiryAlerts';
+
+const frontendDistPath = path.resolve(__dirname, '../../frontend/dist');
+if (fs.existsSync(frontendDistPath)) {
+  app.use(express.static(frontendDistPath));
+  app.get('*', (req: Request, res: Response, next: NextFunction) => {
+    if (req.originalUrl.startsWith('/api') || req.originalUrl.startsWith('/health')) {
+      return next();
+    }
+    res.sendFile(path.join(frontendDistPath, 'index.html'));
+  });
+}
+
 // Fallback Route for non-existing endpoints
 app.use((req: Request, res: Response) => {
   res.status(404).json({ status: 'fail', message: `Route not found: ${req.method} ${req.originalUrl}` });
@@ -123,23 +139,21 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
   });
 });
 
-// Import Expiry Alert Scheduler
-import { startExpiryAlertScheduler } from './services/expiryAlerts';
-
-app.listen(PORT, () => {
+app.listen(Number(PORT), '0.0.0.0', () => {
   console.log(`===============================================`);
   console.log(`🚀 Antara Platform MVP Backend is running!`);
-  console.log(`🔗 API Base URL: http://localhost:${PORT}/api/v1`);
-  console.log(`🔗 Health Check: http://localhost:${PORT}/health`);
+  console.log(`🔗 Server URL: http://0.0.0.0:${PORT}`);
+  console.log(`🔗 API Base URL: http://0.0.0.0:${PORT}/api/v1`);
+  console.log(`🔗 Health Check: http://0.0.0.0:${PORT}/health`);
   console.log(`===============================================`);
 
-  // Start background schedulers
-  startExpiryAlertScheduler();
-
-  // Import and trigger new background scheduler/cron manager
-  const { startCronScheduler } = require('./services/queue');
-  startCronScheduler();
+  if (isDatabaseConfigured) {
+    startExpiryAlertScheduler();
+    const { startCronScheduler } = require('./services/queue');
+    startCronScheduler();
+  } else {
+    console.warn('[Scheduler] Skipping background DB schedulers (DATABASE_URL not set).');
+  }
 });
-
 
 export default app;

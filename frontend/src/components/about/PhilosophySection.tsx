@@ -6,33 +6,33 @@ import {
 const problems = [
   {
     icon: Compass,
-    label: 'Strategic Direction',
-    desc: 'Eliminating ambiguous vision and ad-hoc execution through structured 3-year strategic growth roadmaps.'
+    label: 'Clarity Before Capital',
+    desc: 'Stop pitching before knowing which capital instrument fits your stage—equity, RBF, venture debt, NBFC credit, invoice financing, or active grants.'
   },
   {
     icon: BarChart3,
-    label: 'Financial Preparedness',
-    desc: 'Correcting poor financial hygiene and lack of bookkeeping with investor-grade 3-statement models.'
+    label: 'Financial Hygiene (Fyndra)',
+    desc: 'Replace ad-hoc spreadsheets with monthly MIS, burn/runway discipline, CAC payback, and unit economics visibility investors expect in 2026.'
   },
   {
     icon: ShieldCheck,
-    label: 'Investor Readiness',
-    desc: 'Solving lack of structured due diligence materials and weak narratives with secure deal rooms.'
+    label: 'Compliance & Data Rooms (Verdict)',
+    desc: 'Keep cap tables reconciled to PAS-3/MGT-7/MGT-14, co-founder/IP deeds, and FEMA/ROC filings ready inside one structured KYC room.'
   },
   {
     icon: Network,
-    label: 'Targeted Networks',
-    desc: 'Overcoming isolation by connecting founders with curated, vetted venture capitals and angels.'
+    label: 'Sequenced Outreach CRM',
+    desc: 'Plan for realistic 14–22 week Pre-Seed and 18–28 week Seed timelines with cheque-size filtering and disciplined outreach waves.'
   },
   {
     icon: TrendingUp,
-    label: 'Scalable Systems',
-    desc: 'Replacing founder-dependent systems with repeatable customer acquisition and operational workflows.'
+    label: 'Milestone Proof Over Labels',
+    desc: 'Focus every rupee on the concrete retention, margin, or revenue milestones that unlock the next round rather than chasing vanity titles.'
   },
   {
     icon: Building2,
-    label: 'Governance Structure',
-    desc: 'Strengthening legal bylaws, clean cap tables, and board governance to eliminate transaction friction.'
+    label: '10-Division Ecosystem',
+    desc: 'Coordinate Capvanta alongside Fyndra, Verdict, Belvo Digital, and Belqora—backed by BVG’s 50-person team and 500+ active interns.'
   },
 ]
 
@@ -64,10 +64,10 @@ export default function PhilosophySection() {
               <span className="text-xs font-semibold tracking-widest uppercase" style={{ color: 'var(--color-accent)' }}>Why We Exist</span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-black tracking-tight leading-tight">
-              Bridging the Gap Between Concept and Capital
+              Replacing Fragmentation With One Operating System
             </h2>
             <p className="mt-4 text-black/60 text-base leading-relaxed">
-              We started Antara Global because we noticed a recurring tragedy: brilliant businesses with validated products failing to secure growth capital simply because they lacked the proper foundational governance and investor-readiness materials.
+              Hrishikesh Mishra founded Belvo Ventures Group in Mumbai in February 2022 after seeing early-stage founders juggle disconnected freelancers for marketing, funding, software, CA, and legal work. Capvanta (Division 02) exists so founders fix readiness gaps before burning warm investor introductions.
             </p>
           </div>
 
@@ -76,11 +76,11 @@ export default function PhilosophySection() {
               <Quote className="absolute -top-4 -left-2 h-16 w-16 pointer-events-none" style={{ color: 'var(--color-accent-hover)', opacity: 0.1 }} />
               <div className="relative">
                 <p className="text-base sm:text-lg italic leading-relaxed font-semibold pl-6 border-l-2" style={{ color: '#000000', borderColor: 'var(--color-accent)' }}>
-                  &ldquo;Many businesses do not struggle because they lack ideas or markets. They struggle because they lack the structure required to sustain growth.&rdquo;
+                  &ldquo;By a founder, for founders. In 2026, seed funding dropped 37% to $698M and first-time funded startups fell 30%—readiness and regulatory discipline matter more than ever.&rdquo;
                 </p>
                 <div className="mt-4 flex items-center gap-2 pl-6">
                   <span className="h-0.5 w-4" style={{ backgroundColor: 'var(--color-accent-hover)' }} />
-                  <span className="text-xs font-bold text-black">Antara Founding Philosophy</span>
+                  <span className="text-xs font-bold text-black">Capvanta Founding Philosophy &middot; Belvo Ventures Group</span>
                 </div>
               </div>
             </div>
@@ -128,7 +128,7 @@ export default function PhilosophySection() {
               <div className="absolute top-0 left-0 w-full h-px" style={{ background: 'linear-gradient(to right, transparent, #000000, transparent)' }} />
               <div className="absolute -top-10 -right-10 h-32 w-32 rounded-full bg-black/5 blur-2xl animate-float" />
               <p className="text-sm sm:text-base font-semibold leading-relaxed max-w-lg mx-auto" style={{ color: '#000000' }}>
-                We believe that structured, compliant, and transparent businesses will naturally attract capital. Our advisory acts as the catalyst to unlock that potential.
+                Capital follows evidence. We help startups and MSMEs build clean financials, verified compliance, and honest narratives—never promising guaranteed funding, only disciplined preparation.
               </p>
             </div>
           </div>

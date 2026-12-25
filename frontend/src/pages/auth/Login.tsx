@@ -37,7 +37,7 @@ export default function Login() {
   return (
     <AuthLayout
       title="Welcome Back"
-      subtitle="Sign in to your Antara Global account"
+      subtitle="Sign in to your Capvanta account"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {serverError && (

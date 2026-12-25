@@ -10,12 +10,12 @@ const options: swaggerJSDoc.Options = {
     },
     servers: [
       {
-        url: 'http://localhost:5001/api/v1',
-        description: 'Development Server (Port 5001)',
+        url: '/api/v1',
+        description: 'Current Server',
       },
       {
-        url: 'http://localhost:5000/api/v1',
-        description: 'Alternative Server (Port 5000)',
+        url: 'http://localhost:3000/api/v1',
+        description: 'Local Development Server (Port 3000)',
       },
     ],
     components: {

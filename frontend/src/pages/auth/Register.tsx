@@ -34,7 +34,7 @@ export default function Register() {
   return (
     <AuthLayout
       title="Create Your Account"
-      subtitle="Join Antara Global's ecosystem of founders, investors, and partners"
+      subtitle="Join Capvanta & the Belvo Ventures Group ecosystem"
     >
       <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {serverError && (

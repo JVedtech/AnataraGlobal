@@ -2,72 +2,72 @@ import { useState, useEffect, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { 
   ArrowRight, Play, Sparkles, TrendingUp, Shield, Users, Zap, 
-  CheckCircle2
+  CheckCircle2, ExternalLink
 } from 'lucide-react'
 
 const ecosystemSteps = [
   { 
-    letter: 'B', 
-    label: 'Business', 
-    desc: 'Strategy & Foundation', 
+    letter: 'R', 
+    label: 'Readiness', 
+    desc: 'Strategy Assessment', 
     color: 'emerald', 
     icon: TrendingUp,
     accent: 'emerald-light',
     metrics: {
-      title: 'Structural Validation',
-      status: 'Ready',
-      detail: 'GTM Strategy & Corporate Governance verified.',
-      features: ['Entity Structure Setup', 'Model Canvas Validation', 'Moat Analysis'],
-      stat: '98%',
-      statLabel: 'Foundation Strength'
+      title: 'Venture Readiness Diagnostic',
+      status: '256-bit Encrypted',
+      detail: 'Product, traction, legal, and financial gap review before a single investor email.',
+      features: ['Strategy Assessment Intake', 'Milestone & Stage Fit Check', 'Capital Route Selection'],
+      stat: '10',
+      statLabel: 'BVG Divisions Aligned'
     }
   },
   { 
-    letter: 'A', 
-    label: 'Advisors', 
-    desc: 'Expert Guidance', 
+    letter: 'F', 
+    label: 'Foundations', 
+    desc: 'Fyndra & Verdict', 
     color: 'gold', 
     icon: Users,
     accent: 'gold',
     metrics: {
-      title: 'Advisor Matching',
-      status: 'Active Match',
-      detail: 'Assigned sector specialists for weekly sprints.',
-      features: ['Ex-Founders Mentoring', 'Compliance Oversight', 'Pitch Deck Drilling'],
-      stat: '24h',
-      statLabel: 'Average Response'
+      title: 'Financial & Legal Prep',
+      status: 'Integrated',
+      detail: 'Coordinated support from Fyndra (CA & modeling) and Verdict (legal & diligence).',
+      features: ['PAS-3 / MGT-7 / MGT-14 Checks', 'FEMA & ROC Documentation', 'Unit Economics & Runway Plan'],
+      stat: '50',
+      statLabel: 'BVG Team Specialists'
     }
   },
   { 
-    letter: 'I', 
-    label: 'Investors', 
-    desc: 'Capital & Networks', 
+    letter: 'D', 
+    label: 'Data Room', 
+    desc: 'KYC & Diligence', 
     color: 'white', 
     icon: Shield,
     accent: 'white',
     metrics: {
-      title: 'Investor Matching',
-      status: 'Connected',
-      detail: 'Active matchmaking across 200+ partner network.',
-      features: ['Warm VC Introductions', 'Angel Syndicate Access', 'Secure Deal Room'],
-      stat: '220+',
-      statLabel: 'Investor Networks'
+      title: 'Investor-Ready Data Room',
+      status: 'Structured',
+      detail: 'Pitch decks, cap tables, financial models, and compliance files organized in one vault.',
+      features: ['Clean Cap Table & ESOPs', '10-Slide 3-Minute Deck', 'Fundraising Pipeline CRM'],
+      stat: '14–28w',
+      statLabel: '2026 Raise Window'
     }
   },
   { 
-    letter: 'G', 
-    label: 'Growth', 
-    desc: 'Sustainable Success', 
+    letter: 'C', 
+    label: 'Capital', 
+    desc: 'Stage-Matched Options', 
     color: 'emerald', 
     icon: Zap,
     accent: 'emerald',
     metrics: {
-      title: 'Scale & Metric Hub',
-      status: 'Operational',
-      detail: 'Scalable processes to achieve financial targets.',
-      features: ['Unit Economics Audit', 'Market Expansion Prep', 'Hiring Frameworks'],
-      stat: '3.4x',
-      statLabel: 'Avg Revenue Growth'
+      title: '2026 Capital Strategy',
+      status: 'Active',
+      detail: 'Equity and non-dilutive routes matched to real business milestones.',
+      features: ['Pre-Seed to Series A Prep', 'RBF, Debt & NBFC Loans', 'Active Grants (Post-SISFS)'],
+      stat: '$10.3B',
+      statLabel: '9M 2026 IN Tech Funding'
     }
   },
 ]
@@ -293,28 +293,32 @@ export default function HeroSection() {
     }
 
     function drawNodes(time: number) {
+      if (H <= 0 || W <= 0) return
       for (const n of nodes) {
-        const depthFactor = 0.7 + 0.3 * (1 - (n.y / H))
-        const finalOpacity = n.opacity * depthFactor
-        const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, n.radius * 4)
-        grad.addColorStop(0, `rgba(0, 128, 129, ${0.15 * finalOpacity})`)
+        const normalizedY = Math.min(1, Math.max(0, n.y / H))
+        const depthFactor = 0.7 + 0.3 * (1 - normalizedY)
+        const rawOpacity = n.opacity * depthFactor
+        const finalOpacity = Number.isFinite(rawOpacity) ? Math.min(1, Math.max(0, rawOpacity)) : 0
+        const radius = Number.isFinite(n.radius) && n.radius > 0 ? n.radius : NODE_BASE_RADIUS
+        const grad = ctx.createRadialGradient(n.x, n.y, 0, n.x, n.y, radius * 4)
+        grad.addColorStop(0, `rgba(0, 128, 129, ${(0.15 * finalOpacity).toFixed(4)})`)
         grad.addColorStop(1, 'rgba(0, 128, 129, 0)')
         ctx.save()
         ctx.globalAlpha = finalOpacity
         ctx.fillStyle = grad
         ctx.beginPath()
-        ctx.arc(n.x, n.y, n.radius * 4, 0, Math.PI * 2)
+        ctx.arc(n.x, n.y, radius * 4, 0, Math.PI * 2)
         ctx.fill()
-        ctx.shadowColor = `rgba(0, 128, 129, ${0.2 * finalOpacity})`
+        ctx.shadowColor = `rgba(0, 128, 129, ${(0.2 * finalOpacity).toFixed(4)})`
         ctx.shadowBlur = 12
         ctx.fillStyle = ACCENT
         ctx.beginPath()
-        ctx.arc(n.x, n.y, n.radius * 0.9, 0, Math.PI * 2)
+        ctx.arc(n.x, n.y, radius * 0.9, 0, Math.PI * 2)
         ctx.fill()
         ctx.shadowBlur = 0
         if (n.isImportant) {
-          const ringSize = n.radius * (2.2 + 0.6 * Math.sin(time * 0.003 + n.pulsePhase))
-          ctx.strokeStyle = `rgba(0, 128, 129, ${0.15 * finalOpacity})`
+          const ringSize = radius * (2.2 + 0.6 * Math.sin(time * 0.003 + n.pulsePhase))
+          ctx.strokeStyle = `rgba(0, 128, 129, ${(0.15 * finalOpacity).toFixed(4)})`
           ctx.lineWidth = 0.8
           ctx.beginPath()
           ctx.arc(n.x, n.y, ringSize, 0, Math.PI * 2)
@@ -380,17 +384,19 @@ export default function HeroSection() {
 
     function render(timestamp: number) {
       const time = timestamp || 0
-      ctx.clearRect(0, 0, W, H)
-      ctx.fillStyle = BG
-      ctx.fillRect(0, 0, W, H)
-      updateNodes(time)
-      updateTravelers()
-      if (mouse.active) { applyMouseInfluence() } else { easeNodesBack() }
-      drawGrid()
-      drawOrbitals(time)
-      drawConnections()
-      drawNodes(time)
-      drawTravelers()
+      if (W > 0 && H > 0) {
+        ctx.clearRect(0, 0, W, H)
+        ctx.fillStyle = BG
+        ctx.fillRect(0, 0, W, H)
+        updateNodes(time)
+        updateTravelers()
+        if (mouse.active) { applyMouseInfluence() } else { easeNodesBack() }
+        drawGrid()
+        drawOrbitals(time)
+        drawConnections()
+        drawNodes(time)
+        drawTravelers()
+      }
       animationId = requestAnimationFrame(render)
     }
 
@@ -465,13 +471,37 @@ export default function HeroSection() {
             >
 
 
+              <motion.a
+                variants={itemVariants}
+                href="https://belvo.buzz"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group mb-4 inline-flex w-fit items-center gap-3 rounded-2xl border bg-white/90 px-3 py-2 pr-4 shadow-sm backdrop-blur-sm transition-all duration-200 hover:shadow-md"
+                style={{ borderColor: 'rgba(49,39,79,0.14)' }}
+              >
+                <img
+                  src="/belvo-logo.png"
+                  alt="Belvo Ventures Group (BVG)"
+                  className="h-10 w-10 shrink-0 rounded-xl bg-black object-cover"
+                />
+                <div className="flex flex-col leading-tight">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-black/50">
+                    Division 02 &middot; Funding Support &amp; Advisory
+                  </span>
+                  <span className="flex items-center gap-1.5 text-xs font-bold" style={{ color: '#31274F' }}>
+                    Belvo Ventures Group (BVG)
+                    <ExternalLink className="h-3 w-3 opacity-60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                  </span>
+                </div>
+              </motion.a>
+
               <motion.div 
                 variants={itemVariants} 
-                className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold mb-6 w-fit"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold mb-5 w-fit"
                 style={{ backgroundColor: 'rgba(0,128,129,0.08)', border: '1px solid rgba(0,128,129,0.2)', color: 'var(--color-accent)' }}
               >
                 <Sparkles className="h-3.5 w-3.5 animate-spin-slow" style={{ color: 'var(--color-accent)' }} />
-                <span>Antara Global Advisory Platform</span>
+                <span>By a founder, for founders</span>
               </motion.div>
 
               <motion.h1 
@@ -479,17 +509,17 @@ export default function HeroSection() {
                 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight"
                 style={{ color: 'var(--color-accent)' }}
               >
-                Building Growth-Ready &{' '}
-                Investment-Ready Businesses
+                Capvanta: Readiness-First Fundraising &amp; Capital Strategy
               </motion.h1>
 
               <motion.p 
                 variants={itemVariants} 
                 className="mt-6 text-base sm:text-lg text-black leading-relaxed max-w-xl"
               >
-                Antara Global is a strategic business advisory, venture readiness, fundraising
-                support, and capital connectivity ecosystem helping startups, MSMEs, entrepreneurs,
-                and growth-stage businesses prepare, connect, and grow.
+                A confidential, structured gateway for Indian startups and MSMEs seeking strategic
+                business advisory and venture funding support. Built to replace fragmented freelancers
+                and cold-email guesswork with one disciplined, readiness-first operating system—powered
+                by Belvo Ventures Group&rsquo;s 10-division ecosystem.
               </motion.p>
 
               <motion.div 
@@ -497,42 +527,40 @@ export default function HeroSection() {
                 className="mt-8 flex flex-wrap gap-4"
               >
                 <a
-                  href="#services"
+                  href="/contact"
                   className="group inline-flex items-center gap-2.5 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold shadow-lg hover:scale-105 transition-all duration-300"
                   style={{ color: 'var(--color-accent-hover)', border: '1px solid #000000', backgroundColor: '#FFFFFF' }}
                 >
-                  Explore Services
+                  Apply for a Strategy Assessment
                   <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" style={{ color: 'var(--color-accent-hover)' }} />
                 </a>
                 <a
-                  href="#consultation"
+                  href="/ecosystem"
                   className="inline-flex items-center gap-2.5 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold hover:scale-105 transition-all duration-300"
                   style={{ color: 'var(--color-accent-hover)', border: '1px solid #000000', backgroundColor: '#FFFFFF' }}
                 >
                   <Play className="h-4 w-4" style={{ color: 'var(--color-accent-hover)' }} />
-                  Book Strategy Session
+                  Connect with Belvo Ventures Group
                 </a>
               </motion.div>
 
-              {/* Trusted Indicators */}
+              {/* Verified Context Indicators */}
               <motion.div 
                 variants={itemVariants} 
-                className="mt-12 flex items-center gap-6 text-xs"
+                className="mt-12 flex flex-wrap items-center gap-6 text-xs"
                 style={{ color: 'rgba(0,0,0,0.5)' }}
               >
-                <div className="flex -space-x-3">
-                  {[1, 2, 3, 4].map((i) => (
-                    <div
-                      key={i}
-                      className="h-9 w-9 rounded-full border-2 border-white bg-[var(--color-accent-hover)] flex items-center justify-center text-[10px] font-bold shadow-lg text-white"
-                    >
-                      {['IN', 'EU', 'US', 'ME'][i-1]}
-                    </div>
-                  ))}
+                <div className="flex items-center gap-2.5">
+                  <Shield className="h-5 w-5 shrink-0" style={{ color: 'var(--color-accent)' }} />
+                  <div className="flex flex-col">
+                    <span className="font-semibold" style={{ color: '#000000' }}>256-bit Encrypted Intake</span>
+                    <span className="tracking-wide text-[10px] mt-0.5" style={{ color: 'rgba(0,0,0,0.6)' }}>Confidential Strategy Assessment</span>
+                  </div>
                 </div>
+                <div className="h-7 w-px bg-black/10 hidden sm:block" />
                 <div className="flex flex-col">
-                  <span className="font-semibold" style={{ color: '#000000' }}>Global Connectivity</span>
-                  <span className="tracking-wide text-[10px] mt-0.5" style={{ color: 'rgba(0,0,0,0.6)' }}>Serving Founders & Investors Worldwide</span>
+                  <span className="font-semibold" style={{ color: '#000000' }}>10 Divisions &middot; 50-Person Team</span>
+                  <span className="tracking-wide text-[10px] mt-0.5" style={{ color: 'rgba(0,0,0,0.6)' }}>Mumbai &middot; Founded February 2022</span>
                 </div>
               </motion.div>
             </motion.div>

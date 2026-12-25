@@ -1,71 +1,87 @@
 import { Route, Switch, useLocation } from 'wouter'
-import { useEffect } from 'react'
+import { Suspense, lazy, useEffect } from 'react'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import LoadingScreen from './components/layout/LoadingScreen'
 import About from './pages/About'
-import Services from './pages/Services'
-import TargetAudience from './pages/TargetAudience'
-import Ecosystem from './pages/Ecosystem'
-import Differentiator from './pages/Differentiator'
-import CoreValues from './pages/CoreValues'
-import KnowledgeHub from './pages/KnowledgeHub'
-import Blogs from './pages/Blogs'
-import Contact from './pages/Contact'
 import ContactSection from './components/about/ContactSection'
-import Login from './pages/auth/Login'
-import Register from './pages/auth/Register'
-import VerifyOTP from './pages/auth/VerifyOTP'
-import VerifyEmail from './pages/auth/VerifyEmail'
-import ForgotPassword from './pages/auth/ForgotPassword'
-import ResetPassword from './pages/auth/ResetPassword'
-import MfaSetup from './pages/auth/MfaSetup'
-import MfaVerify from './pages/auth/MfaVerify'
-import DeviceManagement from './pages/auth/DeviceManagement'
-import SessionManagement from './pages/auth/SessionManagement'
-import OAuthCallback from './pages/auth/OAuthCallback'
-import DashboardHome from './pages/dashboard/founder/DashboardHome'
-import ProfilePage from './pages/dashboard/founder/ProfilePage'
-import StartupPage from './pages/dashboard/founder/StartupPage'
-import TeamPage from './pages/dashboard/founder/TeamPage'
-import DocumentsPage from './pages/dashboard/founder/DocumentsPage'
-import KYCPage from './pages/dashboard/founder/KYCPage'
-import VentureReadiness from './pages/dashboard/founder/VentureReadiness'
-import Advisors from './pages/dashboard/founder/Advisors'
-import AdvisorDetail from './pages/dashboard/founder/AdvisorDetail'
-import MySessions from './pages/dashboard/founder/MySessions'
-import FundraisingDashboard from './pages/dashboard/founder/FundraisingDashboard'
-import FundraisingRounds from './pages/dashboard/founder/FundraisingRounds'
-import InvestorPipeline from './pages/dashboard/founder/InvestorPipeline'
-import InvestorContacts from './pages/dashboard/founder/InvestorContacts'
-import InvestorContactDetail from './pages/dashboard/founder/InvestorContactDetail'
-import EventsList from './pages/dashboard/events/EventsList'
-import EventDetail from './pages/dashboard/events/EventDetail'
-import MyEvents from './pages/dashboard/events/MyEvents'
-import KnowledgeHubDashboard from './pages/dashboard/knowledge/KnowledgeHubDashboard'
-import TasksPage from './pages/dashboard/tasks/TasksPage'
-import LeadsPage from './pages/dashboard/crm/LeadsPage'
-import LeadDetail from './pages/dashboard/crm/LeadDetail'
-import PartnersList from './pages/dashboard/partners/PartnersList'
-import PartnerDetail from './pages/dashboard/partners/PartnerDetail'
-import CapitalProviders from './pages/dashboard/capital/CapitalProviders'
-import CapitalRequests from './pages/dashboard/capital/CapitalRequests'
-import PaymentsPage from './pages/dashboard/payments/PaymentsPage'
-import AnalyticsPage from './pages/dashboard/analytics/AnalyticsPage'
-import MsmeDashboardHome from './pages/dashboard/msme/DashboardHome'
-import MsmeBusinessDetails from './pages/dashboard/msme/BusinessDetails'
-import MsmeFinancialHealth from './pages/dashboard/msme/FinancialHealth'
-import MsmeCompliance from './pages/dashboard/msme/Compliance'
-import MsmeEmployeesExport from './pages/dashboard/msme/EmployeesExport'
-import MsmeDocumentsPage from './pages/dashboard/msme/DocumentsPage'
-import AdminDashboard from './pages/dashboard/admin/AdminDashboard'
-import AdminUsers from './pages/dashboard/admin/AdminUsers'
-import AdminSettings from './pages/dashboard/admin/AdminSettings'
-import NotificationList from './pages/dashboard/notifications/NotificationList'
-import NotificationPreferences from './pages/dashboard/notifications/NotificationPreferences'
 import DashboardLayout, { founderNav, msmeNav, adminNav } from './components/dashboard/DashboardLayout'
 import ProtectedRoute from './components/auth/ProtectedRoute'
 import { useAuth } from './lib/auth-context'
+
+// Secondary public pages (lazy-loaded)
+const Services = lazy(() => import('./pages/Services'))
+const Solutions = lazy(() => import('./pages/Solutions'))
+const TargetAudience = lazy(() => import('./pages/TargetAudience'))
+const Ecosystem = lazy(() => import('./pages/Ecosystem'))
+const Differentiator = lazy(() => import('./pages/Differentiator'))
+const CoreValues = lazy(() => import('./pages/CoreValues'))
+const KnowledgeHub = lazy(() => import('./pages/KnowledgeHub'))
+const Blogs = lazy(() => import('./pages/Blogs'))
+const BlogDetail = lazy(() => import('./pages/BlogDetail'))
+const Contact = lazy(() => import('./pages/Contact'))
+
+// Auth pages (lazy-loaded)
+const Login = lazy(() => import('./pages/auth/Login'))
+const Register = lazy(() => import('./pages/auth/Register'))
+const VerifyOTP = lazy(() => import('./pages/auth/VerifyOTP'))
+const VerifyEmail = lazy(() => import('./pages/auth/VerifyEmail'))
+const ForgotPassword = lazy(() => import('./pages/auth/ForgotPassword'))
+const ResetPassword = lazy(() => import('./pages/auth/ResetPassword'))
+const MfaSetup = lazy(() => import('./pages/auth/MfaSetup'))
+const MfaVerify = lazy(() => import('./pages/auth/MfaVerify'))
+const DeviceManagement = lazy(() => import('./pages/auth/DeviceManagement'))
+const SessionManagement = lazy(() => import('./pages/auth/SessionManagement'))
+const OAuthCallback = lazy(() => import('./pages/auth/OAuthCallback'))
+
+// Dashboard pages (lazy-loaded)
+const DashboardHome = lazy(() => import('./pages/dashboard/founder/DashboardHome'))
+const ProfilePage = lazy(() => import('./pages/dashboard/founder/ProfilePage'))
+const StartupPage = lazy(() => import('./pages/dashboard/founder/StartupPage'))
+const TeamPage = lazy(() => import('./pages/dashboard/founder/TeamPage'))
+const DocumentsPage = lazy(() => import('./pages/dashboard/founder/DocumentsPage'))
+const KYCPage = lazy(() => import('./pages/dashboard/founder/KYCPage'))
+const VentureReadiness = lazy(() => import('./pages/dashboard/founder/VentureReadiness'))
+const Advisors = lazy(() => import('./pages/dashboard/founder/Advisors'))
+const AdvisorDetail = lazy(() => import('./pages/dashboard/founder/AdvisorDetail'))
+const MySessions = lazy(() => import('./pages/dashboard/founder/MySessions'))
+const FundraisingDashboard = lazy(() => import('./pages/dashboard/founder/FundraisingDashboard'))
+const FundraisingRounds = lazy(() => import('./pages/dashboard/founder/FundraisingRounds'))
+const InvestorPipeline = lazy(() => import('./pages/dashboard/founder/InvestorPipeline'))
+const InvestorContacts = lazy(() => import('./pages/dashboard/founder/InvestorContacts'))
+const InvestorContactDetail = lazy(() => import('./pages/dashboard/founder/InvestorContactDetail'))
+const EventsList = lazy(() => import('./pages/dashboard/events/EventsList'))
+const EventDetail = lazy(() => import('./pages/dashboard/events/EventDetail'))
+const MyEvents = lazy(() => import('./pages/dashboard/events/MyEvents'))
+const KnowledgeHubDashboard = lazy(() => import('./pages/dashboard/knowledge/KnowledgeHubDashboard'))
+const TasksPage = lazy(() => import('./pages/dashboard/tasks/TasksPage'))
+const LeadsPage = lazy(() => import('./pages/dashboard/crm/LeadsPage'))
+const LeadDetail = lazy(() => import('./pages/dashboard/crm/LeadDetail'))
+const PartnersList = lazy(() => import('./pages/dashboard/partners/PartnersList'))
+const PartnerDetail = lazy(() => import('./pages/dashboard/partners/PartnerDetail'))
+const CapitalProviders = lazy(() => import('./pages/dashboard/capital/CapitalProviders'))
+const CapitalRequests = lazy(() => import('./pages/dashboard/capital/CapitalRequests'))
+const PaymentsPage = lazy(() => import('./pages/dashboard/payments/PaymentsPage'))
+const AnalyticsPage = lazy(() => import('./pages/dashboard/analytics/AnalyticsPage'))
+const MsmeDashboardHome = lazy(() => import('./pages/dashboard/msme/DashboardHome'))
+const MsmeBusinessDetails = lazy(() => import('./pages/dashboard/msme/BusinessDetails'))
+const MsmeFinancialHealth = lazy(() => import('./pages/dashboard/msme/FinancialHealth'))
+const MsmeCompliance = lazy(() => import('./pages/dashboard/msme/Compliance'))
+const MsmeEmployeesExport = lazy(() => import('./pages/dashboard/msme/EmployeesExport'))
+const MsmeDocumentsPage = lazy(() => import('./pages/dashboard/msme/DocumentsPage'))
+const AdminDashboard = lazy(() => import('./pages/dashboard/admin/AdminDashboard'))
+const AdminUsers = lazy(() => import('./pages/dashboard/admin/AdminUsers'))
+const AdminSettings = lazy(() => import('./pages/dashboard/admin/AdminSettings'))
+const NotificationList = lazy(() => import('./pages/dashboard/notifications/NotificationList'))
+const NotificationPreferences = lazy(() => import('./pages/dashboard/notifications/NotificationPreferences'))
+
+function RouteFallback() {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center px-4 py-16">
+      <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#31274F]/20 border-t-[#FD7C06]" aria-label="Loading page" />
+    </div>
+  )
+}
 
 function NavbarWithAuth() {
   const { isAuthenticated } = useAuth()
@@ -88,6 +104,7 @@ export default function App() {
 
   if (isDashboard) {
     return (
+      <Suspense fallback={<RouteFallback />}>
       <Switch>
         <Route path="/dashboard/founder">
           <ProtectedRoute>
@@ -362,7 +379,21 @@ export default function App() {
             </DashboardLayout>
           </ProtectedRoute>
         </Route>
+        <Route>
+          <ProtectedRoute>
+            <DashboardLayout navItems={founderNav}>
+              <div className="flex flex-col items-center justify-center py-24 text-center px-4">
+                <h1 className="text-3xl font-black text-deep-navy">Page not found</h1>
+                <p className="mt-2 text-sm text-medium-gray">This dashboard route does not exist or has moved.</p>
+                <a href="/dashboard/founder" className="mt-6 rounded-xl bg-deep-navy px-5 py-2.5 text-xs font-bold text-white">
+                  Back to Dashboard
+                </a>
+              </div>
+            </DashboardLayout>
+          </ProtectedRoute>
+        </Route>
       </Switch>
+      </Suspense>
     )
   }
 
@@ -371,16 +402,22 @@ export default function App() {
       <div className="flex min-h-screen flex-col">
         <NavbarWithAuth />
         <main className="flex-1">
+          <Suspense fallback={<RouteFallback />}>
           <Switch>
             <Route path="/" component={About} />
             <Route path="/about" component={About} />
             <Route path="/services" component={Services} />
+            <Route path="/solutions" component={Solutions} />
             <Route path="/target-audience" component={TargetAudience} />
             <Route path="/ecosystem" component={Ecosystem} />
             <Route path="/differentiator" component={Differentiator} />
             <Route path="/core-values" component={CoreValues} />
             <Route path="/knowledge" component={KnowledgeHub} />
+            <Route path="/knowledge-hub" component={KnowledgeHub} />
+            <Route path="/blog" component={Blogs} />
+            <Route path="/blog/:slug" component={BlogDetail} />
             <Route path="/blogs" component={Blogs} />
+            <Route path="/blogs/:slug" component={BlogDetail} />
             <Route path="/knowledge/blogs" component={Blogs} />
             <Route path="/contact" component={Contact} />
             <Route path="/login" component={Login} />
@@ -394,9 +431,29 @@ export default function App() {
             <Route path="/devices" component={DeviceManagement} />
             <Route path="/sessions" component={SessionManagement} />
             <Route path="/auth/callback" component={OAuthCallback} />
+            <Route>
+              <section className="min-h-[70vh] flex items-center justify-center pt-28 pb-20 px-4" style={{ backgroundColor: '#FFF8F2' }}>
+                <div className="max-w-lg w-full text-center rounded-3xl border bg-white p-10 shadow-md" style={{ borderColor: 'rgba(49,39,79,0.12)' }}>
+                  <p className="text-xs font-black uppercase tracking-widest" style={{ color: '#FD7C06' }}>404 · Not Found</p>
+                  <h1 className="mt-2 text-3xl font-black" style={{ color: '#31274F' }}>Page not found</h1>
+                  <p className="mt-3 text-sm text-black/65">
+                    The page you requested does not exist or may have been moved.
+                  </p>
+                  <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                    <a href="/" className="rounded-xl px-5 py-2.5 text-xs font-bold text-white" style={{ backgroundColor: '#31274F' }}>
+                      Go Home
+                    </a>
+                    <a href="/contact" className="rounded-xl border px-5 py-2.5 text-xs font-bold" style={{ borderColor: 'rgba(49,39,79,0.2)', color: '#31274F' }}>
+                      Strategy Assessment
+                    </a>
+                  </div>
+                </div>
+              </section>
+            </Route>
           </Switch>
+          </Suspense>
         </main>
-        {location !== '/target-audience' && location !== '/services' && location !== '/ecosystem' && location !== '/differentiator' && location !== '/why%20us' && location !== '/core-values' && <ContactSection />}
+        {(location === '/' || location === '/about' || location === '/knowledge' || location === '/knowledge-hub') && <ContactSection />}
         <Footer />
       </div>
     </LoadingScreen>

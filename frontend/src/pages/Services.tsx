@@ -20,201 +20,173 @@ import {
   Target,
   TrendingUp,
   Users,
-  Scale,
   FileCheck,
-  UserPlus,
   Layers,
 } from 'lucide-react'
 
-const ecosystemFlow = ['Incorporation', 'Strategy & Legal', 'Valuation & Readiness', 'Capital & Mandates', 'Scale']
+const ecosystemFlow = [
+  'Strategy Assessment',
+  'Gap Diagnosis',
+  'Data Room & Compliance',
+  'Capital Strategy & CRM',
+  'Ecosystem Execution',
+]
 
 const serviceCards = [
   {
     icon: Target,
-    title: 'Strategic Business Advisory & Growth Planning',
-    eyebrow: 'Strategy & Foundation',
-    desc: 'Helping organizations build institutional-grade foundations, validate economic moats, and execute scalable market penetration strategies.',
+    title: 'Venture Readiness Assessments',
+    eyebrow: 'Module 01 · Diagnostic Intake',
+    desc: 'Diagnosing product, traction, legal, and financial gaps before investor outreach through a confidential, 256-bit encrypted Strategy Assessment.',
     items: [
-      'Business Model Canvas & Validation',
-      'Go-To-Market (GTM) Strategy',
-      'Market Positioning & Competitive Moats',
-      'Operational Excellence & Scale Frameworks',
-      'Business Transformation Advisory',
-      'Expansion & International Scaling',
+      '256-bit encrypted Strategy Assessment intake',
+      'Product, traction & retention gap diagnostic',
+      'Legal, cap table & compliance readiness check',
+      'Financial model & unit economics review',
+      'Stage-reality benchmark (Pre-Seed to Series A)',
+      'Prioritized pre-raise remediation checklist',
     ],
     accent: 'emerald',
-    highlight: 'Foundation for sustainable scaling.',
-  },
-  {
-    icon: Building2,
-    title: 'Company Registration & Corporate Structuring',
-    eyebrow: 'Incorporation & Compliance',
-    desc: 'End-to-end entity incorporation, regulatory licensing, and corporate governance architectures tailored for venture-backed companies.',
-    items: [
-      'Private Limited (Pvt Ltd) & LLP Registration',
-      'Delaware (US) C-Corp Flipping & Cross-Border Setup',
-      'DPIIT Startup India Recognition & Tax Exemptions',
-      'Secretarial & Statutory Corporate Setup',
-      'Regulatory Licensing & Banking Architecture',
-      'Founder Board & Governance Charters',
-    ],
-    accent: 'gold',
-    highlight: 'Clean, venture-ready corporate structure.',
-  },
-  {
-    icon: Scale,
-    title: 'Legal & Equity Advisory',
-    eyebrow: 'Equity & Contracts',
-    desc: 'Engineering equitable capitalization tables, founder vesting frameworks, and protecting governance rights across every financing round.',
-    items: [
-      'Cap Table Structuring & Dilution Simulation',
-      'Founder Vesting & Reverse Vesting Agreements',
-      'ESOP Pool Formulation & Plan Administration',
-      'Term Sheet, SHA, SSA & SAFE Note Advisory',
-      'IP Assignment & Non-Disclosure Frameworks',
-      'Minority Protection & Voting Rights Advisory',
-    ],
-    accent: 'emerald',
-    highlight: 'Zero cap table conflict guarantee.',
-  },
-  {
-    icon: LineChart,
-    title: 'Startup Valuation & Financial Modeling',
-    eyebrow: 'Valuation & Modeling',
-    desc: 'Institutional valuation defensibility combining early-stage heuristics with growth-stage discounted cash flow (DCF) and market multiples.',
-    items: [
-      'Pre-Revenue & Seed Valuation (Berkus, Scorecard, VC Method)',
-      'Growth-Stage DCF & Precedent Transaction Multiples',
-      'Dynamic 3-to-5 Year Integrated Financial Projections',
-      'Unit Economics, CAC/LTV & Payback Period Modeling',
-      'Burn Multiple, Runway & Cash Flow Sensitivity Analysis',
-      'Audit-Ready Valuation Certificates & Reports',
-    ],
-    accent: 'gold',
-    highlight: 'Institutional valuation defensibility.',
-  },
-  {
-    icon: FileCheck,
-    title: 'Due Diligence & Audit Preparedness',
-    eyebrow: 'Audit Readiness',
-    desc: 'Preparing founders for ruthless institutional investor scrutinies through rigorous pre-due diligence audits and organized data rooms.',
-    items: [
-      'Virtual Data Room (VDR) Architecture & Management',
-      'Comprehensive Financial, Legal, Tax & IP Diligence',
-      'Cap Table, Employment & Contract Pre-Audit',
-      'Pre-Investment Red Flag Identification & Remediation',
-      'Compliance & Statutory Regulatory Audit Readiness',
-      'Fast-Track 48-Hour Diligence Query Resolution Support',
-    ],
-    accent: 'emerald',
-    highlight: '10x faster investor due diligence closing.',
-  },
-  {
-    icon: UserPlus,
-    title: 'Co-Founder Search & Executive Leadership Matching',
-    eyebrow: 'Talent & Team Alignment',
-    desc: 'Pairing visionary founders with complementary co-founders and strategic C-suite executives to build unstoppable leadership squads.',
-    items: [
-      'Technical, Commercial & Operational Co-Founder Search',
-      'Founder Personality & Complementary Skill Assessment',
-      'Founder-to-Founder Equity Split & Vesting Frameworks',
-      'Advisory Board Formulation & Expert Matching',
-      'Fractional C-Suite Leadership (CFO, CTO, CMO)',
-      'Leadership Retention & Incentive Structuring',
-    ],
-    accent: 'gold',
-    highlight: 'Complementary talent for exponential execution.',
+    highlight: 'Clarity before capital—diagnose before you pitch.',
   },
   {
     icon: CircleDollarSign,
-    title: 'Fundraising Support & Funding Mandate Services',
-    eyebrow: 'Capital Sourcing',
-    desc: 'Dedicated fundraising representation from pitch narrative formulation to exclusive round syndication and term sheet closing.',
+    title: 'Capital Strategy & Fundraising Advisory',
+    eyebrow: 'Module 02 · Stage-Matched Capital',
+    desc: 'Matching Pre-Seed, Seed, Series A, RBF, Venture Debt, NBFC working capital, invoice financing, and active grant options to actual stage reality.',
     items: [
-      'Institutional Pitch Deck & One-Page Teaser Crafting',
-      'Exclusive Funding Mandate Advisory & Round Leadership',
-      'Targeted Investor Syndicate Roadshow Coordination',
-      'Live Pitch Coaching & Mock Partner Diligence',
-      'Term Sheet Negotiation & Valuation Defense',
-      'Transaction Closing Coordination & Escrow Facilitation',
-    ],
-    accent: 'emerald',
-    highlight: 'End-to-end deal mandate execution.',
-  },
-  {
-    icon: Handshake,
-    title: 'Venture Partner Opportunities & Capital Ecosystem',
-    eyebrow: 'Venture Network',
-    desc: 'Unlocking deep capital networks, venture partner scout alliances, and multi-tier institutional relationships across the globe.',
-    items: [
-      'Venture Partner Scout Alliances & Co-Investment Deals',
-      'Direct Introductions to 150+ VCs & Family Offices',
-      'Angel Syndicate & High-Net-Worth Network Access',
-      'Venture Debt, NBFC & Non-Dilutive Capital Access',
-      'Cross-Border Capital Pathways & Strategic Corporate LP Funds',
-      'Post-Funding Governance & Follow-on Round Support',
+      'Equity planning: Pre-Seed, Seed & Series A prep',
+      'Revenue-Based Financing (₹10L–₹10+ Cr non-dilutive)',
+      'Venture Debt (₹1 Cr–₹50+ Cr runway extension)',
+      'NBFC Working Capital Loans (₹5L–₹2 Cr)',
+      'Invoice Financing (80%–85% of B2B receivables)',
+      'Active Grants (NIDHI-PRAYAS, BIRAC BIG — SISFS closed May 31, 2026)',
     ],
     accent: 'gold',
-    highlight: '$80M+ capital connectivity network.',
+    highlight: 'Never treat venture equity as the default answer.',
+  },
+  {
+    icon: Network,
+    title: 'Investor Pipeline & Fundraising CRM',
+    eyebrow: 'Module 03 · Disciplined Execution',
+    desc: 'Tracking rounds, investor contacts, outreach waves, and follow-ups in one place—built for India’s 14–22 week Pre-Seed and 18–28 week Seed timelines.',
+    items: [
+      'Round tracking across Pre-Seed, Seed & Series A',
+      'Cheque-size & thesis fit filtering before outreach',
+      'Sequenced outreach waves & follow-up cadence',
+      'Centralized investor contact & feedback log',
+      'Runway buffer planning (7–10 months recommended)',
+      'Transparent funnel reporting for founders & advisors',
+    ],
+    accent: 'emerald',
+    highlight: 'Replace cold-email chaos with sequenced execution.',
+  },
+  {
+    icon: FileCheck,
+    title: 'Secure Document & KYC Data Room',
+    eyebrow: 'Module 04 · Diligence Vault',
+    desc: 'Organizing pitch decks, cap tables (reconciled to PAS-3/MGT-7/MGT-14), financial models, and FEMA/ROC records so diligence doesn’t derail momentum.',
+    items: [
+      '10-slide, 3-minute-scan pitch deck organization',
+      'Fully diluted cap table reconciled to PAS-3/MGT-7/MGT-14',
+      'Certificate of Incorporation, MoA/AoA, PAN & GST',
+      'Signed co-founder, vesting & IP assignment deeds',
+      'Valuation certificates & FC-GPR FEMA filings',
+      '24-month cash plan, monthly MIS & statutory logs',
+    ],
+    accent: 'gold',
+    highlight: 'Keep diligence-ready documents in one structured room.',
+  },
+  {
+    icon: Building2,
+    title: 'MSME Financial Health & Compliance',
+    eyebrow: 'Module 05 · Fyndra & Verdict Alignment',
+    desc: 'Standardizing reporting, burn/runway discipline, and capital readiness for growing businesses alongside Belvo Ventures Group sister divisions.',
+    items: [
+      'Monthly MIS, P&L & cash-flow reporting hygiene',
+      'Burn Multiple, LTV:CAC & CAC payback tracking',
+      'Working capital & receivables optimization prep',
+      'GST, TDS, PF/ESI & ROC compliance alignment',
+      'CA & financial modeling support via Fyndra',
+      'Legal contracts & agreement review via Verdict',
+    ],
+    accent: 'emerald',
+    highlight: 'Built for both venture startups and revenue-generating MSMEs.',
+  },
+  {
+    icon: BookOpen,
+    title: 'Strategic Advisory & Knowledge Hub',
+    eyebrow: 'Module 06 · 2026 Frameworks',
+    desc: 'Connecting founders with domain advisors and current 2026 Indian fundraising, valuation, and regulatory frameworks—no outdated playbooks.',
+    items: [
+      '2026 Indian tech funding data (9M 2026: $10.3B total)',
+      'Seed selectivity & first-time funded trends',
+      'SEBI Angel Fund Accredited Investor rules (Mar 31, 2027 deadline)',
+      'Angel Tax Section 56(2)(viib) permanent abolition brief',
+      'Berkus, Scorecard, VC Method & Multiples valuation guides',
+      'Direct access to Belvo Ventures Group’s 10 divisions',
+    ],
+    accent: 'gold',
+    highlight: 'Grounded in 2026 market and regulatory accuracy.',
   },
 ]
 
 const capitalNetwork = [
-  { icon: Users, label: 'Individual Investors' },
-  { icon: Users, label: 'Angel Investors' },
-  { icon: Network, label: 'Angel Networks' },
-  { icon: LineChart, label: 'Venture Capital Firms' },
-  { icon: Building2, label: 'Family Offices' },
-  { icon: Target, label: 'Strategic Investors' },
-  { icon: ShieldCheck, label: 'Corporate Investors' },
-  { icon: Landmark, label: 'Institutional Investors' },
-  { icon: Briefcase, label: 'NBFCs & Debt Funds' },
-  { icon: Building2, label: 'Lending Institutions' },
-  { icon: Globe, label: 'Alternative Funding Platforms' },
-  { icon: Layers, label: 'Venture Scouts & Partners' },
+  { icon: Users, label: 'Direct Angel Investors' },
+  { icon: Network, label: 'SEBI Angel Funds (AI)' },
+  { icon: LineChart, label: 'Micro-VCs & Pre-Seed' },
+  { icon: Building2, label: 'Institutional VC Funds' },
+  { icon: Target, label: 'Revenue-Based Financing' },
+  { icon: Briefcase, label: 'Venture Debt Funds' },
+  { icon: Landmark, label: 'NBFC Working Capital' },
+  { icon: FileText, label: 'Invoice Financing' },
+  { icon: ShieldCheck, label: 'Active Govt. Grants' },
+  { icon: Globe, label: 'Strategic Partners' },
+  { icon: Handshake, label: 'Fyndra & Verdict Desks' },
+  { icon: Layers, label: 'BVG 10-Division Support' },
 ]
 
 const msmeServices = [
-  'Growth Strategy & Financial Preparedness',
-  'Company Incorporation & Entity Restructuring',
-  'Startup Valuation & Financial Modeling',
-  'Legal & Equity Advisory (Cap Table & ESOPs)',
-  'Due Diligence & Data Room Organization',
-  'Co-Founder & Executive Search',
-  'Funding Mandate Services & Roadshow Prep',
-  'Venture Partner & Institutional Capital Sourcing',
+  'Working Capital Loan Readiness (NBFCs)',
+  'Invoice Financing & Receivables Prep',
+  'Monthly MIS & Financial Health Standardization',
+  'Burn, Runway & Margin Discipline',
+  'GST, TDS, ROC & Compliance Alignment',
+  'CA & Modeling Support via Fyndra',
+  'Legal & Agreements Support via Verdict',
+  'Capital Strategy Assessment (256-bit Encrypted)',
 ]
 
 const knowledgePrograms = [
-  { icon: Lightbulb, label: 'Founder Growth Bootcamps' },
-  { icon: BookOpen, label: 'Fundraising Playbook Masterclasses' },
-  { icon: Users, label: 'Co-Founder Matching Mixers' },
-  { icon: Globe, label: 'Startup Valuation Webinars' },
-  { icon: GraduationCap, label: 'Legal & Equity Advisory Clinics' },
-  { icon: FileText, label: 'Due Diligence VDR Frameworks' },
-  { icon: Sparkles, label: 'Venture Partner Pitch Days' },
+  { icon: Lightbulb, label: '2026 Capital Strategy Guides' },
+  { icon: BookOpen, label: 'Funding Stages Playbook' },
+  { icon: Users, label: 'Angel vs. VC & SEBI Rules' },
+  { icon: Globe, label: 'Investor Readiness & Pitch Decks' },
+  { icon: GraduationCap, label: 'Valuation & Dilution Math' },
+  { icon: FileText, label: 'Due Diligence Data Room Checklist' },
+  { icon: Sparkles, label: 'BVG Ecosystem Advisory Briefs' },
 ]
 
 const partnerCategories = [
   {
     icon: FileText,
-    title: 'Financial & Valuation Experts',
-    items: ['Chartered Accountants', 'Certified Valuation Analysts', 'Financial Modelers'],
+    title: 'Fyndra — CA & Financial',
+    items: ['Financial modeling & MIS', 'Audit & tax hygiene', 'Unit economics review'],
   },
   {
     icon: ShieldCheck,
-    title: 'Legal, Incorporation & Equity',
-    items: ['Venture Attorneys', 'Company Secretaries', 'Cap Table Specialists'],
+    title: 'Verdict — Legal & Diligence',
+    items: ['Co-founder & SHA/SSA agreements', 'ROC / FEMA filings', 'IP & ESOP documentation'],
   },
   {
     icon: TrendingUp,
-    title: 'Growth & Talent Partners',
-    items: ['Co-Founder Matchmakers', 'Fractional C-Suite', 'Industry Mentors'],
+    title: 'Belvo Digital — Marketing',
+    items: ['Growth & acquisition funnels', 'Positioning & brand clarity', 'Predictable ROAS support'],
   },
   {
     icon: Handshake,
-    title: 'Venture & Capital Partners',
-    items: ['Venture Capital Funds', 'Family Offices', 'Angel Syndicates', 'Debt Funds'],
+    title: 'Belqora — Software & Product',
+    items: ['Product & MVP engineering', 'Technical architecture', 'Scalable platform delivery'],
   },
 ]
 
@@ -232,7 +204,7 @@ export default function Services() {
               className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border text-white" style={{ backgroundColor: '#000000', borderColor: '#000000' }}
             >
               <Sparkles className="h-3.5 w-3.5" />
-              Comprehensive Founder Services
+              Capvanta · Division 02 of Belvo Ventures Group
             </motion.div>
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
@@ -241,9 +213,9 @@ export default function Services() {
               className="mt-6 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
               style={{ color: '#31274F' }}
             >
-              <span>Strategic Advisory.</span><br />
-              <span>Capital Readiness.</span><br />
-              <span className="text-[#FD7C06]">Exponential Scale.</span>
+              <span>Clarity Before Capital.</span><br />
+              <span>Readiness Before</span><br />
+              <span className="text-[#FD7C06]">Investor Outreach.</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -252,7 +224,7 @@ export default function Services() {
               className="mt-6 max-w-xl text-base leading-relaxed sm:text-lg"
               style={{ color: 'rgba(0,0,0,0.65)' }}
             >
-              Capvanta empowers high-growth founders and businesses from company registration and startup valuation to equity structuring, co-founder search, due diligence, and exclusive funding mandates.
+              Six integrated platform modules covering Venture Readiness Assessments, Capital Strategy, Fundraising CRM, KYC Data Rooms, MSME Financial Health, and the 2026 Knowledge Hub.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -265,7 +237,7 @@ export default function Services() {
                 className="group inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold border-2 border-black shadow-lg transition-all duration-300 hover:scale-105"
                 style={{ backgroundColor: '#FFFFFF', color: '#000000' }}
               >
-                Book Consultation
+                Apply for a Strategy Assessment
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
@@ -325,12 +297,12 @@ export default function Services() {
             viewport={{ once: true }}
             className="mx-auto mb-16 max-w-3xl text-center"
           >
-            <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border text-white" style={{ backgroundColor: '#000000', borderColor: '#000000' }}>Full Service Directory</span>
+            <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border text-white" style={{ backgroundColor: '#000000', borderColor: '#000000' }}>Platform Module Directory</span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: '#31274F' }}>
-              Integrated Advisory For The Entire Founder Lifecycle
+              Six Core Modules Built for Serious Raises
             </h2>
             <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(0,0,0,0.6)' }}>
-              We eliminate execution friction across legal incorporation, startup valuation, equity advisory, co-founder recruitment, due diligence readiness, and funding mandates.
+              Designed for Indian founders and MSMEs navigating 14–28 week raises, stricter diligence bars, and shifting 2026 capital regulations.
             </p>
           </motion.div>
 
@@ -396,16 +368,16 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border text-white" style={{ backgroundColor: '#000000', borderColor: '#000000' }}>Capital Ecosystem Access</span>
+              <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border text-white" style={{ backgroundColor: '#000000', borderColor: '#000000' }}>2026 Capital Options</span>
               <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: '#31274F' }}>
-                Connecting High-Potential Ventures With Global Capital
+                Matching Capital Instruments to Stage Reality
               </h2>
               <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(0,0,0,0.65)' }}>
-                Through exclusive funding mandates and venture partner alliances, Capvanta connects investment-ready startups with top-tier venture capital, family offices, and strategic angel networks.
+                With overall Indian tech funding at $10.3B in 9M 2026 (+6–7%) while seed funding fell 37% ($698M) and first-time funded startups dropped 30% (338), founders need the right capital mix—not blind equity outreach.
               </p>
               <div className="mt-8 rounded-2xl border p-5" style={{ backgroundColor: 'rgba(49,39,79,0.05)', borderColor: 'rgba(49,39,79,0.15)' }}>
                 <p className="text-xs leading-relaxed text-black/70">
-                  <strong className="text-black">Regulatory Transparency:</strong> Capvanta acts as a strategic venture advisory and readiness accelerator. We support founders in becoming audit-proof, investment-ready, and directly introduced to appropriate ecosystem participants.
+                  <strong className="text-black">Transparency Notice:</strong> Capvanta is a strategic advisory and readiness platform under Belvo Ventures Group. We do not sell funding guarantees, loans, or committed capital allocations.
                 </p>
               </div>
             </motion.div>
@@ -430,7 +402,7 @@ export default function Services() {
 
                     return (
                       <div key={item.label} className={`flex ${alignRight ? 'lg:justify-end' : 'lg:justify-start'}`}>
-                        <div className="flex max-w-[11.5rem] items-center gap-2 rounded-2xl border px-3 py-2 text-xs font-semibold shadow-md" style={{ backgroundColor: '#FFFFFF', borderColor: 'rgba(0,0,0,0.1)', color: '#000000' }}>
+                        <div className="flex w-full lg:w-auto lg:max-w-[11.5rem] items-center gap-2 rounded-2xl border px-3 py-2 text-xs font-semibold shadow-md" style={{ backgroundColor: '#FFFFFF', borderColor: 'rgba(0,0,0,0.1)', color: '#000000' }}>
                           <Icon className="h-3.5 w-3.5 shrink-0" style={{ color: '#31274F' }} />
                           <span>{item.label}</span>
                         </div>
@@ -490,7 +462,7 @@ export default function Services() {
               </h2>
               <p className="mt-2 text-sm font-semibold text-[#FD7C06]">By a founder, for founders</p>
               <p className="mt-5 max-w-2xl text-sm leading-relaxed text-black/60">
-                Capvanta democratizes startup finance, valuation methods, and deal mechanics through interactive blogs, founder bootcamps, and executive roundtables.
+                Capvanta shares 2026 benchmarks on funding stages, SEBI Angel Fund rules, Angel Tax abolition, pitch deck readiness, valuation methods, and dilution math.
               </p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {knowledgePrograms.map((program) => {
@@ -518,12 +490,12 @@ export default function Services() {
             viewport={{ once: true }}
             className="mx-auto mb-16 max-w-3xl text-center"
           >
-            <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white" style={{ backgroundColor: '#000000' }}>Strategic Partnership Network</span>
+            <span className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-white" style={{ backgroundColor: '#000000' }}>Belvo Ventures Group Ecosystem</span>
             <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl" style={{ color: '#31274F' }}>
-              Uniting Top Legal, Financial & Venture Experts
+              Coordinated Across Sister Divisions Under One Roof
             </h2>
             <p className="mt-4 text-base leading-relaxed text-black/60">
-              Capvanta collaborates with premier specialists to deliver comprehensive support across every critical growth pillar.
+              Instead of juggling disconnected freelancers, Capvanta connects founders directly to specialized BVG divisions when financial, legal, growth, or software execution is required.
             </p>
           </motion.div>
 

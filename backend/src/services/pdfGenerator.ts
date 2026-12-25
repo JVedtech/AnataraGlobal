@@ -1,5 +1,3 @@
-import PDFDocument from 'pdfkit';
-
 interface ResourceContent {
   title: string;
   category: string;
@@ -91,6 +89,82 @@ const resources: Record<string, ResourceContent> = {
   },
 };
 
+function escapePdfText(text: string): string {
+  return text
+    .replace(/[^\x20-\x7E]/g, '-')
+    .replace(/\\/g, '\\\\')
+    .replace(/\(/g, '\\(')
+    .replace(/\)/g, '\\)');
+}
+
+function wrapText(text: string, maxChars: number): string[] {
+  const result: string[] = [];
+  for (const paragraph of text.split('\n')) {
+    const words = paragraph.trim().split(/\s+/).filter(Boolean);
+    if (words.length === 0) {
+      result.push('');
+      continue;
+    }
+    let line = '';
+    for (const word of words) {
+      if ((line + ' ' + word).trim().length > maxChars) {
+        if (line) result.push(line);
+        line = word;
+      } else {
+        line = (line + ' ' + word).trim();
+      }
+    }
+    if (line) result.push(line);
+  }
+  return result;
+}
+
+function buildMinimalPdf(pages: string[][]): Buffer {
+  const objects: string[] = [];
+  const addObj = (body: string): number => {
+    objects.push(body);
+    return objects.length;
+  };
+
+  const fontObjId = addObj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');
+  const pagesObjId = addObj(''); // placeholder
+  const pageObjIds: number[] = [];
+
+  for (const lines of pages) {
+    const streamLines = ['BT', '/F1 11 Tf', '50 760 Td', '16 TL'];
+    for (const line of lines) {
+      streamLines.push(`(${escapePdfText(line)}) Tj T*`);
+    }
+    streamLines.push('ET');
+    const stream = streamLines.join('\n');
+    const contentObjId = addObj(`<< /Length ${Buffer.byteLength(stream, 'utf8')} >>\nstream\n${stream}\nendstream`);
+    const pageObjId = addObj(
+      `<< /Type /Page /Parent ${pagesObjId} 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 ${fontObjId} 0 R >> >> /Contents ${contentObjId} 0 R >>`
+    );
+    pageObjIds.push(pageObjId);
+  }
+
+  objects[pagesObjId - 1] = `<< /Type /Pages /Kids [${pageObjIds.map((id) => `${id} 0 R`).join(' ')}] /Count ${pageObjIds.length} >>`;
+  const catalogObjId = addObj(`<< /Type /Catalog /Pages ${pagesObjId} 0 R >>`);
+
+  let pdf = '%PDF-1.4\n';
+  const offsets: number[] = [0];
+  for (let i = 0; i < objects.length; i++) {
+    offsets.push(Buffer.byteLength(pdf, 'utf8'));
+    pdf += `${i + 1} 0 obj\n${objects[i]}\nendobj\n`;
+  }
+
+  const xrefOffset = Buffer.byteLength(pdf, 'utf8');
+  pdf += `xref\n0 ${objects.length + 1}\n`;
+  pdf += '0000000000 65535 f \n';
+  for (let i = 1; i <= objects.length; i++) {
+    pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
+  }
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root ${catalogObjId} 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
+
+  return Buffer.from(pdf, 'utf8');
+}
+
 export function generateResourcePdf(slug: string): Promise<Buffer> {
   return new Promise((resolve, reject) => {
     const resource = resources[slug];
@@ -99,105 +173,27 @@ export function generateResourcePdf(slug: string): Promise<Buffer> {
       return;
     }
 
-    const doc = new PDFDocument({
-      size: 'A4',
-      margins: { top: 60, bottom: 60, left: 60, right: 60 },
-      info: {
-        Title: resource.title,
-        Author: 'Anatara Global',
-        Subject: resource.category,
-      },
-    });
+    const pages: string[][] = [
+      [
+        'Capvanta (Belvo Ventures Group) - Knowledge Library',
+        '',
+        resource.title,
+        resource.category,
+        '',
+        ...wrapText(resource.description, 75),
+        '',
+        'Table of Contents:',
+        ...resource.sections.map((s, i) => `${i + 1}. ${s.heading}`),
+      ],
+      ...resource.sections.map((s, i) => [
+        `${i + 1}. ${s.heading}`,
+        '',
+        ...wrapText(s.body, 78),
+        '',
+        `--- ${resource.title} (${resource.category}) ---`,
+      ]),
+    ];
 
-    const chunks: Buffer[] = [];
-    doc.on('data', (chunk) => chunks.push(chunk));
-    doc.on('end', () => resolve(Buffer.concat(chunks)));
-    doc.on('error', reject);
-
-    // Helper: accent color
-    const ACCENT = '#008081';
-    const DARK = '#1a1a1a';
-
-    // --- Cover page ---
-    doc.fontSize(10).fillColor('#666666').text('Anatara Global — Intellectual Capital', { align: 'left' });
-    doc.moveDown(4);
-
-    doc.fontSize(36).fillColor(DARK).font('Helvetica-Bold');
-    doc.text(resource.title, { align: 'left' });
-    doc.moveDown(0.5);
-
-    doc.fontSize(14).fillColor(ACCENT).font('Helvetica');
-    doc.text(resource.category, { align: 'left' });
-    doc.moveDown(1.5);
-
-    doc.fontSize(11).fillColor('#444444');
-    doc.text(resource.description, { align: 'left', lineGap: 4 });
-    doc.moveDown(2);
-
-    // Divider line
-    doc.moveTo(60, doc.y).lineTo(535, doc.y).strokeColor(ACCENT).lineWidth(1).stroke();
-    doc.moveDown(0.5);
-    doc.fontSize(9).fillColor('#999999').text('This document is prepared exclusively for clients and partners of Anatara Global.', { align: 'left' });
-
-    // --- Table of Contents ---
-    doc.addPage();
-    doc.fontSize(20).fillColor(DARK).font('Helvetica-Bold').text('Table of Contents', { align: 'left' });
-    doc.moveDown(0.5);
-    doc.moveTo(60, doc.y).lineTo(330, doc.y).strokeColor(ACCENT).lineWidth(1).stroke();
-    doc.moveDown(1);
-
-    resource.sections.forEach((section, i) => {
-      doc.fontSize(12).fillColor(DARK).font('Helvetica-Bold').text(`${i + 1}.  ${section.heading}`, { lineGap: 6 });
-    });
-
-    // --- Content pages ---
-    resource.sections.forEach((section, i) => {
-      doc.addPage();
-
-      // Section header
-      doc.fontSize(13).fillColor(ACCENT).font('Helvetica-Bold').text(`${i + 1}. ${section.heading}`, { lineGap: 8 });
-
-      // Decorative line
-      doc.moveTo(60, doc.y).lineTo(250, doc.y).strokeColor(ACCENT).lineWidth(0.5).stroke();
-      doc.moveDown(1);
-
-      // Body text
-      doc.fontSize(10).fillColor('#333333').font('Helvetica');
-      const lines = section.body.split('\n');
-      lines.forEach((line) => {
-        // Check if it's a numbered item or heading
-        if (/^\d+\./.test(line.trim())) {
-          doc.font('Helvetica-Bold');
-        } else {
-          doc.font('Helvetica');
-        }
-        doc.text(line.trim(), { lineGap: 6, align: 'justify' });
-      });
-
-      // Page footer
-      doc.fontSize(8).fillColor('#999999').font('Helvetica');
-      doc.text(
-        `${resource.title} — ${resource.category}`,
-        60,
-        doc.page.height - 50,
-        { align: 'center', width: doc.page.width - 120 }
-      );
-    });
-
-    // --- Final page ---
-    doc.addPage();
-    doc.fontSize(18).fillColor(DARK).font('Helvetica-Bold').text('Ready to Take the Next Step?', { align: 'left' });
-    doc.moveDown(1);
-    doc.fontSize(11).fillColor('#444444').font('Helvetica');
-    doc.text(
-      'At Anatara Global, we work with founders and enterprises to turn strategic insight into measurable outcomes. Whether you\'re preparing for your next fundraise, building a financial model, or exploring alternative capital structures, our advisors bring institutional expertise to growth-stage companies.',
-      { lineGap: 6, align: 'justify' }
-    );
-    doc.moveDown(1.5);
-    doc.fontSize(11).fillColor(ACCENT).font('Helvetica-Bold').text('Contact us: www.anataraglobal.com', { align: 'left' });
-    doc.moveDown(0.5);
-    doc.fontSize(9).fillColor('#999999').font('Helvetica').text('© 2026 Anatara Global. All rights reserved. This document is confidential and intended solely for the use of the recipient.', { align: 'left' });
-
-    doc.end();
+    resolve(buildMinimalPdf(pages));
   });
 }

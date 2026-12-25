@@ -110,7 +110,14 @@ export default function PaymentsPage() {
                 </div>
                 <div className="text-right">
                   <p className="text-sm font-extrabold text-deep-navy">{inv.currency} {inv.amount.toLocaleString()}</p>
-                  <a href="#" className="text-[10px] text-gold hover:underline flex items-center gap-0.5 justify-end"><Download className="h-3 w-3" /> PDF</a>
+                  <button
+                    type="button"
+                    disabled
+                    title="Invoice PDF downloads require live billing integration"
+                    className="text-[10px] text-medium-gray/60 flex items-center gap-0.5 ml-auto cursor-not-allowed"
+                  >
+                    <Download className="h-3 w-3" /> PDF
+                  </button>
                 </div>
               </div>
             )

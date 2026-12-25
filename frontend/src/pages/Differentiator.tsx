@@ -3,25 +3,25 @@ import { motion } from 'framer-motion'
 import { ShieldOff, XCircle, Ban, Building2, GraduationCap, ShieldCheck, Network, TrendingUp, Sparkles, ArrowRight } from 'lucide-react'
 
 const notItems = [
-  { icon: Ban, label: 'Loan Agency', desc: 'Not focused on only providing financial products.' },
-  { icon: XCircle, label: 'Funding Broker', desc: 'We do not promise or sell funding opportunities.' },
-  { icon: GraduationCap, label: 'Training Institute', desc: 'We focus on practical business readiness, not only learning sessions.' },
-  { icon: ShieldOff, label: 'Investment Guarantee Platform', desc: 'We do not guarantee investments, funding, or capital commitments.' },
-  { icon: Building2, label: 'Generic Consultancy', desc: 'We provide ecosystem-driven strategic support beyond standard consulting.' },
+  { icon: Ban, label: 'Separate Freelancers', desc: 'A pitch deck writer who never talks to your accountant or lawyer creates costly contradictions.' },
+  { icon: XCircle, label: 'Funding Guarantee Broker', desc: 'We do not sell guaranteed funding, loans, or committed capital allocations.' },
+  { icon: GraduationCap, label: 'Cold-Email Blast Agency', desc: 'Blasting unvetted decks burns warm introductions during 14–28 week fundraising cycles.' },
+  { icon: ShieldOff, label: 'Disconnected CA & Legal', desc: 'Bringing lawyers in only after a term sheet lands exposes cap table and ROC gaps too late.' },
+  { icon: Building2, label: 'Generic Consultancy', desc: 'No recycled slide templates—built around 2026 Indian regulatory and stage realities.' },
 ]
 
 const areItems = [
   {
     icon: ShieldCheck, title: 'Prepare',
-    points: ['Strategic guidance', 'Business readiness support', 'Financial knowledge', 'Growth planning'],
+    points: ['256-bit Strategy Assessment', 'Fyndra CA & modeling', 'Stage-fit capital strategy', 'Unit economics & runway'],
   },
   {
-    icon: Network, title: 'Connect',
-    points: ['Advisors', 'Investors', 'Industry experts', 'Strategic partners', 'Ecosystem networks'],
+    icon: Network, title: 'Comply',
+    points: ['Verdict legal & diligence', 'PAS-3/MGT-7/MGT-14 fit', 'FEMA & ROC readiness', 'Structured KYC data room'],
   },
   {
-    icon: TrendingUp, title: 'Grow',
-    points: ['Opportunities', 'Partnerships', 'Long-term value creation', 'Sustainable business development'],
+    icon: TrendingUp, title: 'Scale',
+    points: ['Belvo Digital marketing', 'Belqora software & product', 'Fundraising Pipeline CRM', 'BVG 10-division ecosystem'],
   },
 ]
 
@@ -39,28 +39,28 @@ export default function Differentiator() {
                 className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold border text-white"
                 style={{ backgroundColor: '#000000', borderColor: '#000000' }}>
                 <Sparkles className="h-3.5 w-3.5" />
-                Strategic Business Advisory
+                Division 02 · Belvo Ventures Group
               </motion.div>
               <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
                 className="mt-6 text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-extrabold tracking-tight leading-tight" style={{ color: '#000000' }}>
-                What Makes <span style={{ color: 'var(--color-accent)' }}>Antara Global</span> Different
+                What Makes <span style={{ color: 'var(--color-accent)' }}>Capvanta</span> Different
               </motion.h1>
               <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
-                className="mt-6 text-base sm:text-lg leading-relaxed max-w-xl min-h-[4.5rem]" style={{ color: 'rgba(0,0,0,0.6)' }}>
-                Antara Global helps startups, MSMEs, and emerging businesses grow through strategic advisory, investor readiness, partnerships, and capital connections—delivering ecosystem-driven, long-term growth beyond traditional consulting.
+                className="mt-6 text-base sm:text-lg leading-relaxed max-w-xl min-h-[4.5rem]" style={{ color: 'rgba(0,0,0,0.65)' }}>
+                Early-stage founders lose months coordinating disconnected freelancers for marketing, funding, software, CA, and legal work. Capvanta integrates directly with Belvo Ventures Group&rsquo;s 10-division ecosystem—Fyndra, Verdict, Belvo Digital, and Belqora—under one disciplined roof.
               </motion.p>
               <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="mt-8 flex flex-wrap gap-4">
-                <Link href="/services"
+                <Link href="/contact"
                   className="group inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold border-2 border-black shadow-lg transition-all duration-300 hover:scale-105"
                   style={{ backgroundColor: '#FFFFFF', color: '#000000' }}>
-                  Explore Services <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Apply for a Strategy Assessment <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </Link>
-                <Link href="/contact"
+                <Link href="/ecosystem"
                   className="inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105"
                   style={{ backgroundColor: '#000000' }}
                   onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--color-accent)'}
                   onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#000000'}>
-                  Book Consultation
+                  Connect with Belvo Ventures Group
                 </Link>
               </motion.div>
             </div>
@@ -70,9 +70,9 @@ export default function Differentiator() {
               className="rounded-3xl p-8 sm:p-10" style={{ backgroundColor: '#000000', border: '1px solid rgba(255,255,255,0.08)' }}>
               <div className="text-center mb-10">
                 <div style={{ width: 60, height: 3, backgroundColor: 'var(--color-accent)', margin: '0 auto 0.75rem', borderRadius: 2 }} />
-                <p className="text-sm uppercase tracking-widest font-semibold" style={{ color: 'rgba(255,255,255,0.5)' }}>✦ Your Journey with Antara Global ✦</p>
+                <p className="text-sm uppercase tracking-widest font-semibold" style={{ color: 'rgba(255,255,255,0.5)' }}>✦ Your Journey With Capvanta ✦</p>
                 <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight mt-2" style={{ color: '#FFFFFF' }}>
-                  From Discovery to <span style={{ color: 'var(--color-accent)' }}>Growth</span>
+                  From Readiness to <span style={{ color: 'var(--color-accent)' }}>Capital Strategy</span>
                 </h3>
               </div>
 
@@ -186,7 +186,7 @@ export default function Differentiator() {
               className="rounded-3xl p-8 sm:p-10 border" style={{ backgroundColor: 'rgba(255,255,255,0.03)', borderColor: 'rgba(255,255,255,0.2)' }}>
               <div className="relative mb-8 text-center">
                 <h3 className="text-3xl sm:text-4xl font-extralight tracking-wide text-white">
-                  We Are <span className="font-bold" style={{ color: 'var(--color-accent)' }}>Antara</span>
+                  We Are <span className="font-bold" style={{ color: 'var(--color-accent)' }}>Capvanta</span>
                 </h3>
               </div>
 
@@ -195,11 +195,11 @@ export default function Differentiator() {
                 style={{ backgroundColor: '#000000', borderColor: '#9B9494' }}>
                 <div className="absolute top-[-50%] right-[-20%] w-[200px] h-[200px] rounded-full" style={{ backgroundColor: 'rgba(0,128,129,0.05)' }} />
                 <p className="relative z-10 text-base sm:text-lg font-light leading-relaxed text-white">
-                  <strong className="font-bold">Strategic Business Advisory</strong> · Venture Readiness ·<br />
-                  Fundraising Support &amp; <strong className="font-bold">Capital Connectivity Ecosystem</strong>
+                  <strong className="font-bold">Division 02</strong> · Funding Support &amp; Strategic Advisory ·<br />
+                  Integrated Inside <strong className="font-bold">Belvo Ventures Group</strong>
                 </p>
-                <p className="relative z-10 text-sm mt-2 font-light text-white">
-                  Antara Global helps businesses become growth-ready and investment-ready
+                <p className="relative z-10 text-sm mt-2 font-light text-white/80">
+                  10 dedicated divisions &middot; 50-person team &middot; 1,000+ learners trained &middot; 500+ active interns
                 </p>
               </div>
 

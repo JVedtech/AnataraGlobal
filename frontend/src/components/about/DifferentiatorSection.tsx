@@ -7,27 +7,27 @@ import {
 } from 'lucide-react'
 
 const notItems = [
-  { icon: Ban, label: 'Loan Agency', desc: 'Not focused on only providing financial products.' },
-  { icon: XCircle, label: 'Funding Broker', desc: 'We do not promise or sell funding opportunities.' },
-  { icon: GraduationCap, label: 'Training Institute', desc: 'We focus on practical business readiness, not only learning sessions.' },
-  { icon: ShieldOff, label: 'Investment Guarantee Platform', desc: 'We do not guarantee investments, funding, or capital commitments.' },
-  { icon: Building2, label: 'Generic Consultancy', desc: 'We provide ecosystem-driven strategic support beyond standard consulting.' },
+  { icon: Ban, label: 'Separate Freelancers', desc: 'A pitch deck writer who never talks to your accountant or lawyer creates costly contradictions.' },
+  { icon: XCircle, label: 'Funding Guarantee Broker', desc: 'We do not sell guaranteed funding, loans, or committed capital allocations.' },
+  { icon: GraduationCap, label: 'Cold-Email Blast Agency', desc: 'Blasting unvetted decks burns warm introductions during 14–28 week fundraising cycles.' },
+  { icon: ShieldOff, label: 'Disconnected CA & Legal', desc: 'Bringing lawyers in only after a term sheet lands exposes cap table and ROC gaps too late.' },
+  { icon: Building2, label: 'Generic Consultancy', desc: 'No recycled slide templates—built around 2026 Indian regulatory and stage realities.' },
 ]
 
 const areItems = [
   {
-    icon: ShieldCheck, title: 'Prepare',
-    points: ['Strategic guidance', 'Business readiness support', 'Financial knowledge', 'Growth planning'],
+    icon: ShieldCheck, title: 'Prepare (Capvanta + Fyndra)',
+    points: ['256-bit Strategy Assessment', 'Financial modeling & MIS', 'Stage-fit capital strategy', 'Unit economics & runway math'],
     color: 'emerald'
   },
   {
-    icon: Network, title: 'Connect',
-    points: ['Advisors', 'Investors', 'Industry experts', 'Strategic partners', 'Ecosystem networks'],
+    icon: Network, title: 'Comply (Verdict + Data Room)',
+    points: ['Cap table (PAS-3/MGT-7/MGT-14)', 'FEMA & ROC readiness', 'Co-founder & IP agreements', 'Structured KYC data room'],
     color: 'gold'
   },
   {
-    icon: TrendingUp, title: 'Grow',
-    points: ['Opportunities', 'Partnerships', 'Long-term value creation', 'Sustainable business development'],
+    icon: TrendingUp, title: 'Scale (BVG 10-Division Group)',
+    points: ['Belvo Digital (marketing)', 'Belqora (software & product)', 'Fundraising Pipeline CRM', '50-person team · 500+ interns'],
     color: 'emerald'
   },
 ]
@@ -51,14 +51,14 @@ export default function DifferentiatorSection() {
         >
           <div className="inline-flex items-center gap-2 rounded-full bg-gold/5 px-4 py-1.5 text-xs font-semibold text-gold border border-gold/20 mb-4">
             <Sparkles className="h-3.5 w-3.5" />
-            More Than Consulting. A Complete Growth Ecosystem.
+            Fragmented Advisors vs. One Unified Ecosystem
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-deep-navy tracking-tight">
-            What Makes Antara Global Different
+            What Makes Capvanta Different
           </h2>
           <p className="mt-4 text-medium-gray text-base leading-relaxed max-w-2xl mx-auto">
-            Antara Global goes beyond traditional business support by combining strategy, knowledge,
-            partnerships, venture readiness, and capital connectivity to help businesses prepare, connect, and grow.
+            Instead of stitching together separate freelancers for decks, CA modeling, legal compliance,
+            marketing, and tech, Capvanta (Division 02) plugs directly into Belvo Ventures Group&rsquo;s 10-division ecosystem.
           </p>
         </motion.div>
 
@@ -75,7 +75,7 @@ export default function DifferentiatorSection() {
                     : 'text-medium-gray hover:text-deep-navy'
                 }`}
               >
-                {side === 'not' ? 'We Are Not' : 'We Are'}
+                {side === 'not' ? 'Fragmented Advisory' : 'Capvanta + BVG Ecosystem'}
               </button>
             ))}
           </div>
@@ -116,10 +116,10 @@ export default function DifferentiatorSection() {
                 <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
 
                 <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-2">
-                  Strategic Business Advisory, Venture Readiness, Fundraising Support & Capital Connectivity Ecosystem
+                  Capvanta (Division 02) &middot; Powered by Belvo Ventures Group
                 </h3>
                 <p className="text-white/60 text-sm mt-2 mb-10 max-w-2xl">
-                  Antara Global helps businesses become growth-ready and investment-ready through:
+                  One coordinated operating system linking Fyndra, Verdict, Belvo Digital, and Belqora:
                 </p>
 
                 <div className="grid md:grid-cols-3 gap-6">
@@ -158,10 +158,10 @@ export default function DifferentiatorSection() {
 
                 <div className="mt-10 pt-8 border-t border-white/5 text-center">
                   <p className="text-lg sm:text-xl font-bold text-white">
-                    Prepare. Connect. Capitalize. Scale.
+                    By a founder, for founders.
                   </p>
-                  <p className="text-sm text-white/50 mt-2">
-                    We bridge the gap between businesses, knowledge, capital, and opportunities to create sustainable growth journeys.
+                  <p className="text-sm text-white/55 mt-2">
+                    Founded February 2022 in Mumbai &middot; 10 divisions &middot; 50-person team &middot; 1,000+ learners trained.
                   </p>
                 </div>
               </div>

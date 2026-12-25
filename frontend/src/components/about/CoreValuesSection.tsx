@@ -6,39 +6,39 @@ import {
 const values = [
   {
     icon: ShieldCheck,
-    title: 'Integrity',
-    desc: 'Building relationships based on trust, transparency, and ethical business practices.',
-    points: ['Honest communication', 'Transparent approach', 'Trust-based partnerships'],
+    title: 'Clarity Before Capital',
+    desc: 'Honest diagnostics come before investor decks. We tell founders where readiness stands today—not what they want to hear.',
+    points: ['256-bit encrypted intake', 'Honest gap assessment', 'No funding guarantees sold'],
   },
   {
     icon: BookOpen,
-    title: 'Knowledge',
-    desc: 'Empowering informed decision-making through financial awareness and business understanding.',
-    points: ['Business education', 'Financial awareness', 'Better decision-making'],
+    title: 'Milestone Proof Over Stage Labels',
+    desc: 'Two identical rounds can carry different labels. Investors underwrite retention, unit economics, and repeatable loops—not titles.',
+    points: ['Real traction benchmarks', 'Cohort & margin discipline', 'Stage-reality alignment'],
   },
   {
     icon: Sparkles,
-    title: 'Innovation',
-    desc: 'Encouraging forward-thinking ideas, modern solutions, and progressive business growth.',
-    points: ['New opportunities', 'Creative thinking', 'Future-focused approach'],
+    title: 'Capital Efficiency',
+    desc: 'Equity is expensive. We help founders evaluate RBF, venture debt, NBFC working capital, invoice financing, and active grants alongside VC.',
+    points: ['Burn Multiple awareness', 'Non-dilutive capital mix', 'Runway buffer planning'],
   },
   {
     icon: Users,
-    title: 'Collaboration',
-    desc: 'Creating meaningful opportunities through partnerships, networks, and ecosystem connections.',
-    points: ['Strategic partnerships', 'Expert networks', 'Shared growth'],
+    title: 'Ecosystem Integration',
+    desc: 'Founders lose momentum juggling separate freelancers. Belvo Ventures Group unifies 10 specialized divisions under one coordinated roof.',
+    points: ['Fyndra (CA & modeling)', 'Verdict (legal & diligence)', 'Belvo Digital & Belqora'],
   },
   {
     icon: Award,
-    title: 'Excellence',
-    desc: 'Delivering structured, professional, and value-driven support to businesses.',
-    points: ['Quality execution', 'Professional approach', 'Continuous improvement'],
+    title: 'Regulatory Discipline',
+    desc: 'Fundraising stalls on avoidable compliance misses. We stay current with 2026 Indian rules before diligence begins.',
+    points: ['PAS-3 / MGT-7 / MGT-14 fit', 'FEMA & ROC preparedness', 'SEBI AI & Angel Tax updates'],
   },
   {
     icon: TrendingUp,
-    title: 'Growth',
-    desc: 'Enabling sustainable and scalable business success through strategic support.',
-    points: ['Long-term value creation', 'Business expansion', 'Sustainable progress'],
+    title: 'Founder-First Execution',
+    desc: 'Built in Mumbai by a founder who saw the fragmentation firsthand—grounded in practical workflows rather than abstract slides.',
+    points: ['By a founder, for founders', 'Sequenced CRM outreach', 'Structured KYC data rooms'],
   },
 ]
 
@@ -65,8 +65,8 @@ export default function CoreValuesSection() {
           <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight" style={{ color: '#000000' }}>
             Principles <span style={{ color: 'var(--color-accent)' }}>That Drive Us</span>
           </h2>
-          <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(0,0,0,0.5)' }}>
-            Our values define how we build relationships, support businesses, and create meaningful growth opportunities through trust, knowledge, collaboration, and excellence.
+          <p className="mt-4 text-base leading-relaxed" style={{ color: 'rgba(0,0,0,0.55)' }}>
+            Six operating principles that guide every Strategy Assessment, data room review, and capital recommendation at Capvanta (Division 02 of Belvo Ventures Group).
           </p>
         </motion.div>
 
@@ -116,7 +116,7 @@ export default function CoreValuesSection() {
             <div className="relative rounded-3xl p-8 sm:p-10 overflow-hidden" style={{ backgroundColor: '#000000', border: '1px solid rgba(255,255,255,0.05)' }}>
               <div className="absolute top-0 left-0 w-full h-px" style={{ background: 'linear-gradient(to right, transparent, var(--color-accent), transparent)' }} />
               <p className="text-base sm:text-lg font-semibold leading-relaxed max-w-xl mx-auto" style={{ color: 'rgba(255,255,255,0.9)' }}>
-                At Antara Global, growth is not only measured by scale but by the strength of relationships, knowledge, partnerships, and sustainable impact created along the journey.
+                At Capvanta, credibility is earned before the pitch deck opens—through clean numbers, verified compliance, and honest readiness across the Belvo Ventures Group ecosystem.
               </p>
             </div>
           </div>
@@ -127,14 +127,14 @@ export default function CoreValuesSection() {
               style={{ backgroundColor: '#000000' }}
               onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--color-accent)'}
               onMouseLeave={(e) => e.currentTarget.style.backgroundColor = '#000000'}>
-              Connect With Us <ArrowRight className="h-4 w-4" />
+              Apply for a Strategy Assessment <ArrowRight className="h-4 w-4" />
             </a>
-            <a href="/solutions"
+            <a href="/ecosystem"
               className="inline-flex items-center gap-2 rounded-xl border px-6 py-3 text-sm font-bold uppercase tracking-wider hover:scale-105 transition-all duration-300"
               style={{ backgroundColor: '#FFFFFF', borderColor: 'rgba(0,0,0,0.12)', color: 'rgba(0,0,0,0.6)' }}
               onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.color = 'var(--color-accent)' }}
               onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'rgba(0,0,0,0.12)'; e.currentTarget.style.color = 'rgba(0,0,0,0.6)' }}>
-              Start Your Journey
+              Connect with Belvo Ventures Group
             </a>
           </div>
         </motion.div>

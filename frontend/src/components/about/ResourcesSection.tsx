@@ -17,49 +17,49 @@ interface Resource {
 const resources: Resource[] = [
   {
     id: 'readiness-checklist',
-    title: 'Venture Readiness Checklist 2026',
+    title: '2026 Indian Startup Readiness Checklist',
     category: 'Checklist & Framework',
-    description: 'A comprehensive 25-point framework covering corporate governance, financial structure, and market positioning that institutional investors analyze.',
+    description: 'Practical preparation guide covering 3-minute scannable pitch decks, cap tables, MCA/ROC filings, and FEMA compliance before investor outreach.',
     readTime: '8 min read',
     pages: 12,
     previewContent: [
-      'Legal & Corporate Structure: Cap table health, clean corporate minutes, and intellectual property assignments.',
-      'Financial Controls: Audited financials, robust bookkeeping, dynamic 3-5 year projection models.',
-      'Product & IP Validation: Defensibility, competitive moat, tech scalability, and clear roadmap.',
-      'Market & Commercial traction: LTV/CAC ratios, clear segment profiling, repeatable sales cycles.',
+      'Corporate & MCA Records: Certificate of Incorporation, MoA/AoA, PAN, GST certificates, and statutory registers.',
+      'Cap Table & ROC Filings: Fully diluted cap table reconciled to PAS-3 allotments, MGT-7 returns, and MGT-14 ESOP filings.',
+      'Agreements & Foreign Capital: Co-founder vesting, IP assignment deeds, valuation certificates, and FC-GPR FEMA filings.',
+      'Pitch & Traction Discipline: Bottom-up TAM/SAM, verified MRR/CM2 unit economics, and 14–28 week runway planning.',
     ]
   },
   {
     id: 'forecasting-guide',
-    title: 'Financial Forecasting Blueprint',
+    title: 'Valuation, Dilution & Forecasting Guide',
     category: 'Financial Modeling Guide',
-    description: 'Step-by-step instructions on designing a three-statement financial projection model that highlights unit economics, margins, and capital efficiency.',
+    description: 'Core valuation methods, multi-round dilution math, and the 2026 capital-efficiency KPIs investors evaluate in Indian tech and MSME rounds.',
     readTime: '15 min read',
     pages: 34,
     previewContent: [
-      'Revenue Modeling: Choosing bottom-up vs top-down forecasting based on pricing models.',
-      'Cost Structure: Distinguishing variable costs (COGS) from fixed operating expenses (OpEx).',
-      'Sensitivity Analysis: Stress-testing projections under varying churn rates and conversion scenarios.',
-      'Key VC Metrics: Setting up automatic calculations for LTV, CAC, Runway, and Burn Rate.',
+      'Valuation Methods: Berkus, Scorecard, VC Method, SaaS/Fintech EV multiples, and DCF with local Indian anchors.',
+      'Dilution & ESOP Math: Pre-money vs. post-money ownership across F&F, Pre-Seed, Seed, and Series A pool refreshes.',
+      'Capital Efficiency KPIs: Burn Multiple targets, CAC Payback, LTV:CAC (3:1 floor), Net Revenue Retention, and Rule of 40.',
+      'Runway & Milestone Sizing: Calculating required monthly growth rate so each raise cleanly unlocks the next round.',
     ]
   },
   {
     id: 'msme-report',
-    title: 'The MSME Capital Growth Report',
+    title: '2026 India Capital & Regulatory Brief',
     category: 'Market Intelligence',
-    description: 'A study on alternative financing paths for MSMEs in emerging markets, detailing venture debt, revenue-based financing, and grants.',
-    readTime: '22 min read',
+    description: 'Tracxn 9M 2026 funding context, non-dilutive MSME financing options, and key policy shifts including SISFS closure, Angel Tax, and SEBI rules.',
+    readTime: '18 min read',
     pages: 48,
     previewContent: [
-      'State of Alternative Lending: How fintech platforms are opening doors for asset-light businesses.',
-      'Revenue-Based Financing: Calculating cost of capital versus traditional equity dilute paths.',
-      'Venture Debt for Tech Startups: When to layer debt on top of an equity round for maximum runway.',
-      'Strategic Corporate Partnerships: Leveraging joint venture structures to fund initial market expansions.',
+      '9M 2026 Funding Context: Overall Indian tech funding reached $10.3B (+6–7%), while seed fell 37% ($698M) and first-time funded startups dropped 30% (338).',
+      'Non-Dilutive Capital Mix: Revenue-Based Financing, venture debt, NBFC working capital, invoice financing, and active grants (note: SISFS closed May 31, 2026).',
+      'Angel Tax Abolished: Section 56(2)(viib) permanently abolished from AY 2025–26; FEMA pricing and RBI reporting still apply to foreign capital.',
+      'SEBI Angel Fund Reset: Restricted to Accredited Investors (transition deadline March 31, 2027), with expanded ₹10L–₹25 Cr startup limits.',
     ]
   }
 ]
 
-const API_BASE = import.meta.env.VITE_API_URL?.replace(/\/+$/, '') || 'http://localhost:5001/api'
+const API_BASE = import.meta.env.VITE_API_URL?.replace(/\/+$/, '') || '/api'
 
 export default function ResourcesSection() {
   const [selectedResource, setSelectedResource] = useState<Resource | null>(null)
